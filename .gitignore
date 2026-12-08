@@ -1,0 +1,22 @@
+# Добавьте правила для локальных файлов проекта, например артефактов сборки.
+# Окружение и секреты
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node.js
+node_modules/
+
+# Система и редакторы
+.DS_Store
+.idea/
+.vscode/
