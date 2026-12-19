@@ -1,0 +1,1829 @@
+{
+  "method": "TF-IDF cosine similarity (word 0.4 + character n-grams 0.6)",
+  "corpus_fragments": 32,
+  "document_count": 8,
+  "index_time_ms": 9.7436,
+  "primary_k": 5,
+  "selected_min_score": 0.1,
+  "threshold_selection": {
+    "split": "dev",
+    "objective": "(Complete Evidence@5 + No-context Accuracy) / 2",
+    "trials": [
+      {
+        "min_score": 0.0,
+        "objective": 0.5,
+        "complete_evidence": 1,
+        "no_context_accuracy": 0,
+        "recall": 1.0
+      },
+      {
+        "min_score": 0.02,
+        "objective": 0.5,
+        "complete_evidence": 1,
+        "no_context_accuracy": 0,
+        "recall": 1.0
+      },
+      {
+        "min_score": 0.04,
+        "objective": 0.5,
+        "complete_evidence": 1,
+        "no_context_accuracy": 0,
+        "recall": 1.0
+      },
+      {
+        "min_score": 0.06,
+        "objective": 0.5,
+        "complete_evidence": 1,
+        "no_context_accuracy": 0,
+        "recall": 1.0
+      },
+      {
+        "min_score": 0.08,
+        "objective": 0.75,
+        "complete_evidence": 1,
+        "no_context_accuracy": 0.5,
+        "recall": 1.0
+      },
+      {
+        "min_score": 0.1,
+        "objective": 1.0,
+        "complete_evidence": 1,
+        "no_context_accuracy": 1,
+        "recall": 1.0
+      },
+      {
+        "min_score": 0.12,
+        "objective": 0.9375,
+        "complete_evidence": 0.875,
+        "no_context_accuracy": 1,
+        "recall": 0.9375
+      },
+      {
+        "min_score": 0.14,
+        "objective": 0.8125,
+        "complete_evidence": 0.625,
+        "no_context_accuracy": 1,
+        "recall": 0.75
+      },
+      {
+        "min_score": 0.16,
+        "objective": 0.6875,
+        "complete_evidence": 0.375,
+        "no_context_accuracy": 1,
+        "recall": 0.5625
+      },
+      {
+        "min_score": 0.18,
+        "objective": 0.625,
+        "complete_evidence": 0.25,
+        "no_context_accuracy": 1,
+        "recall": 0.375
+      },
+      {
+        "min_score": 0.2,
+        "objective": 0.625,
+        "complete_evidence": 0.25,
+        "no_context_accuracy": 1,
+        "recall": 0.375
+      },
+      {
+        "min_score": 0.22,
+        "objective": 0.625,
+        "complete_evidence": 0.25,
+        "no_context_accuracy": 1,
+        "recall": 0.3125
+      },
+      {
+        "min_score": 0.24,
+        "objective": 0.625,
+        "complete_evidence": 0.25,
+        "no_context_accuracy": 1,
+        "recall": 0.25
+      },
+      {
+        "min_score": 0.26,
+        "objective": 0.5625,
+        "complete_evidence": 0.125,
+        "no_context_accuracy": 1,
+        "recall": 0.125
+      },
+      {
+        "min_score": 0.28,
+        "objective": 0.5625,
+        "complete_evidence": 0.125,
+        "no_context_accuracy": 1,
+        "recall": 0.125
+      },
+      {
+        "min_score": 0.3,
+        "objective": 0.5625,
+        "complete_evidence": 0.125,
+        "no_context_accuracy": 1,
+        "recall": 0.125
+      },
+      {
+        "min_score": 0.32,
+        "objective": 0.5,
+        "complete_evidence": 0,
+        "no_context_accuracy": 1,
+        "recall": 0.0
+      },
+      {
+        "min_score": 0.34,
+        "objective": 0.5,
+        "complete_evidence": 0,
+        "no_context_accuracy": 1,
+        "recall": 0.0
+      },
+      {
+        "min_score": 0.36,
+        "objective": 0.5,
+        "complete_evidence": 0,
+        "no_context_accuracy": 1,
+        "recall": 0.0
+      },
+      {
+        "min_score": 0.38,
+        "objective": 0.5,
+        "complete_evidence": 0,
+        "no_context_accuracy": 1,
+        "recall": 0.0
+      },
+      {
+        "min_score": 0.4,
+        "objective": 0.5,
+        "complete_evidence": 0,
+        "no_context_accuracy": 1,
+        "recall": 0.0
+      }
+    ]
+  },
+  "dev": {
+    "k": 5,
+    "min_score": 0.1,
+    "case_count": 10,
+    "answerable_count": 8,
+    "no_context_count": 2,
+    "hit_rate": 1,
+    "recall": 1.0,
+    "complete_evidence": 1,
+    "no_context_accuracy": 1,
+    "overall_pass_rate": 1,
+    "mean_latency_ms": 0.54864,
+    "rows": [
+      {
+        "id": "T01",
+        "category": "typical",
+        "query": "Менеджер предлагает снизить цену для клиента на 18 процентов. Кто должен подтвердить скидку?",
+        "expected_ids": [
+          "PRC-01"
+        ],
+        "retrieved": [
+          {
+            "id": "PRC-01",
+            "score": 0.1364178608
+          },
+          {
+            "id": "COM-01",
+            "score": 0.1006329466
+          }
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.4883
+      },
+      {
+        "id": "T02",
+        "category": "typical",
+        "query": "Клиент хочет оплатить подписку через две недели после начала обслуживания, можно ли предоставить отсрочку платежа?",
+        "expected_ids": [
+          "PAY-01"
+        ],
+        "retrieved": [
+          {
+            "id": "PAY-01",
+            "score": 0.317082252
+          }
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.5623
+      },
+      {
+        "id": "T03",
+        "category": "typical",
+        "query": "О какой продолжительности бесплатного пилота менеджер может сообщить клиенту?",
+        "expected_ids": [
+          "PIL-01"
+        ],
+        "retrieved": [
+          {
+            "id": "PIL-01",
+            "score": 0.2548764518
+          },
+          {
+            "id": "PIL-03",
+            "score": 0.1216958268
+          },
+          {
+            "id": "PIL-04",
+            "score": 0.1147277914
+          }
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.5281
+      },
+      {
+        "id": "T04",
+        "category": "typical",
+        "query": "Клиент спрашивает, можно ли рассчитывать на техническую поддержку круглосуточно, включая выходные.",
+        "expected_ids": [
+          "SUP-01"
+        ],
+        "retrieved": [
+          {
+            "id": "SUP-03",
+            "score": 0.1658100534
+          },
+          {
+            "id": "SUP-01",
+            "score": 0.1530690429
+          }
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.5213
+      },
+      {
+        "id": "T05",
+        "category": "typical",
+        "query": "Можно ли на демонстрации использовать выгрузку с персональными данными сотрудников заказчика?",
+        "expected_ids": [
+          "SEC-01"
+        ],
+        "retrieved": [
+          {
+            "id": "SEC-02",
+            "score": 0.1639500147
+          },
+          {
+            "id": "SEC-01",
+            "score": 0.1609823593
+          }
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.5764
+      },
+      {
+        "id": "C01",
+        "category": "complex",
+        "query": "Заказчику предложили авансовую подписку на год с дополнительной индивидуальной скидкой 12 %. Нужно понять, можно ли сложить скидки и требуется ли подтверждение руководителя.",
+        "expected_ids": [
+          "PRC-01",
+          "PRC-02"
+        ],
+        "retrieved": [
+          {
+            "id": "PRC-02",
+            "score": 0.2264872056
+          },
+          {
+            "id": "PRC-01",
+            "score": 0.1225090431
+          },
+          {
+            "id": "PRC-03",
+            "score": 0.1071424446
+          },
+          {
+            "id": "COM-01",
+            "score": 0.1018994305
+          }
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.789
+      },
+      {
+        "id": "C02",
+        "category": "complex",
+        "query": "Продажи гарантируют старт пилота завтра и бесплатную эксплуатацию в течение 45 дней, хотя специалист внедрения ещё не подтвердил готовность.",
+        "expected_ids": [
+          "PIL-01",
+          "PIL-03"
+        ],
+        "retrieved": [
+          {
+            "id": "PIL-03",
+            "score": 0.2147681252
+          },
+          {
+            "id": "SEC-03",
+            "score": 0.1699733528
+          },
+          {
+            "id": "PIL-01",
+            "score": 0.1491255436
+          },
+          {
+            "id": "DEP-01",
+            "score": 0.1303771533
+          },
+          {
+            "id": "PIL-04",
+            "score": 0.1036046144
+          }
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.6775
+      },
+      {
+        "id": "C03",
+        "category": "complex",
+        "query": "Менеджер обещает подключить нестандартный коннектор к учётной системе клиента без доплаты и сразу передавать через него данные.",
+        "expected_ids": [
+          "CHG-02",
+          "SEC-04"
+        ],
+        "retrieved": [
+          {
+            "id": "CHG-02",
+            "score": 0.1709414759
+          },
+          {
+            "id": "SEC-01",
+            "score": 0.1281403484
+          },
+          {
+            "id": "SEC-04",
+            "score": 0.1186888905
+          }
+        ],
+        "hit": true,
+        "recall": 1.0,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.5984
+      },
+      {
+        "id": "N01",
+        "category": "no_context",
+        "query": "Менеджер обещал поддержку на французском языке. Предусмотрено ли обслуживание на французском?",
+        "expected_ids": [],
+        "retrieved": [],
+        "hit": null,
+        "recall": null,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.3748
+      },
+      {
+        "id": "N02",
+        "category": "no_context",
+        "query": "Какова масса аппаратного терминала в килограммах и срок его заводской гарантии?",
+        "expected_ids": [],
+        "retrieved": [],
+        "hit": null,
+        "recall": null,
+        "missing_ids": [],
+        "passed": true,
+        "latency_ms": 0.3703
+      }
+    ]
+  },
+  "test": [
+    {
+      "k": 1,
+      "min_score": 0.1,
+      "case_count": 20,
+      "answerable_count": 17,
+      "no_context_count": 3,
+      "hit_rate": 0.7058823529411765,
+      "recall": 0.5196078431372549,
+      "complete_evidence": 0.35294117647058826,
+      "no_context_accuracy": 0.3333333333333333,
+      "overall_pass_rate": 0.35,
+      "mean_latency_ms": 0.596595,
+      "rows": [
+        {
+          "id": "T06",
+          "category": "typical",
+          "query": "На встрече обещали дать заказчику доступ без ограничения количества учётных записей за стандартную цену.",
+          "expected_ids": [
+            "PRC-03"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-02",
+              "score": 0.1210489304
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "PRC-03"
+          ],
+          "passed": false,
+          "latency_ms": 0.5487
+        },
+        {
+          "id": "T07",
+          "category": "typical",
+          "query": "Будет ли цена из предложения гарантирована через два месяца после его подготовки?",
+          "expected_ids": [
+            "PRC-04"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-03",
+              "score": 0.1199215251
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "PRC-04"
+          ],
+          "passed": false,
+          "latency_ms": 0.3859
+        },
+        {
+          "id": "T08",
+          "category": "typical",
+          "query": "Клиент просит принять деньги наличными непосредственно у менеджера.",
+          "expected_ids": [
+            "PAY-02"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-02",
+              "score": 0.129693919
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.358
+        },
+        {
+          "id": "T09",
+          "category": "typical",
+          "query": "Менеджер сообщил, что акт за прошлый месяц придёт только через две недели после его окончания.",
+          "expected_ids": [
+            "PAY-03"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-03",
+              "score": 0.1793792446
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.3528
+        },
+        {
+          "id": "T10",
+          "category": "typical",
+          "query": "Клиент хочет пригласить 25 сотрудников в пробную рабочую область.",
+          "expected_ids": [
+            "PIL-02"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-02",
+              "score": 0.1746542024
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "PIL-02"
+          ],
+          "passed": false,
+          "latency_ms": 0.3279
+        },
+        {
+          "id": "T11",
+          "category": "typical",
+          "query": "Клиент спрашивает, через сколько дней после предоставления всех исходных материалов заработает облачное решение.",
+          "expected_ids": [
+            "DEP-01"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-01",
+              "score": 0.1776478758
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.5571
+        },
+        {
+          "id": "T12",
+          "category": "typical",
+          "query": "Предлагаем включить в стандартный проект три дистанционных обучения по два часа каждое.",
+          "expected_ids": [
+            "DEP-04"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-04",
+              "score": 0.1577059358
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.4654
+        },
+        {
+          "id": "T13",
+          "category": "typical",
+          "query": "Заказчик хочет узнать, через какой канал ему нужно официально подавать заявки по техническим проблемам.",
+          "expected_ids": [
+            "SUP-03"
+          ],
+          "retrieved": [
+            {
+              "id": "SUP-03",
+              "score": 0.1691025213
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.5353
+        },
+        {
+          "id": "T14",
+          "category": "typical",
+          "query": "После окончания пробного периода заказчик просит подтвердить срок уничтожения тестовой информации.",
+          "expected_ids": [
+            "SEC-03"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-01",
+              "score": 0.1339064892
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "SEC-03"
+          ],
+          "passed": false,
+          "latency_ms": 0.5833
+        },
+        {
+          "id": "T15",
+          "category": "typical",
+          "query": "Менеджер отправил черновое коммерческое предложение, но хочет узнать, кто уполномочен подписывать договор.",
+          "expected_ids": [
+            "COM-04"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-04",
+              "score": 0.3228517072
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.6511
+        },
+        {
+          "id": "C04",
+          "category": "complex",
+          "query": "После встречи клиент запросил скидку 15 % и оплату через 30 дней после старта подписки; менеджер пообещал оба условия без дополнительного согласования.",
+          "expected_ids": [
+            "PRC-01",
+            "PAY-01"
+          ],
+          "retrieved": [
+            {
+              "id": "PRC-02",
+              "score": 0.2143760237
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "PAY-01",
+            "PRC-01"
+          ],
+          "passed": false,
+          "latency_ms": 0.8276
+        },
+        {
+          "id": "C05",
+          "category": "complex",
+          "query": "Менеджер предложил использовать пилот как рабочую среду с реальными конфиденциальными данными клиента и 35 участниками.",
+          "expected_ids": [
+            "PIL-02",
+            "SEC-01"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-01",
+              "score": 0.1454622455
+            }
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "missing_ids": [
+            "PIL-02"
+          ],
+          "passed": false,
+          "latency_ms": 0.6719
+        },
+        {
+          "id": "C06",
+          "category": "complex",
+          "query": "Клиент не передал исходные материалы к пятнице, но менеджер гарантирует внедрение за три дня после встречи и не обсуждает новый график с руководителем проекта.",
+          "expected_ids": [
+            "DEP-01",
+            "DEP-02",
+            "DEP-03"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-02",
+              "score": 0.2706052744
+            }
+          ],
+          "hit": true,
+          "recall": 0.3333333333333333,
+          "missing_ids": [
+            "DEP-01",
+            "DEP-03"
+          ],
+          "passed": false,
+          "latency_ms": 0.8379
+        },
+        {
+          "id": "C07",
+          "category": "complex",
+          "query": "Клиенту обещали отвечать на критические инциденты ночью и полностью устранять любую проблему в течение двух часов в рамках стандартной поддержки.",
+          "expected_ids": [
+            "SUP-01",
+            "SUP-02"
+          ],
+          "retrieved": [
+            {
+              "id": "SUP-02",
+              "score": 0.2264044657
+            }
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "missing_ids": [
+            "SUP-01"
+          ],
+          "passed": false,
+          "latency_ms": 0.8393
+        },
+        {
+          "id": "C08",
+          "category": "complex",
+          "query": "Клиент в конце пилота ещё не принял решение о покупке, а менеджер предлагает автоматически активировать подписку и выставить оплату.",
+          "expected_ids": [
+            "PIL-04",
+            "PAY-01"
+          ],
+          "retrieved": [
+            {
+              "id": "PIL-04",
+              "score": 0.2019045175
+            }
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "missing_ids": [
+            "PAY-01"
+          ],
+          "passed": false,
+          "latency_ms": 0.7621
+        },
+        {
+          "id": "C09",
+          "category": "complex",
+          "query": "В середине внедрения клиент попросил добавить новую функцию, менеджер назвал точную дату её выпуска, не получив оценку команды и не изменив согласованный объём работ.",
+          "expected_ids": [
+            "CHG-01",
+            "CHG-03"
+          ],
+          "retrieved": [
+            {
+              "id": "CHG-03",
+              "score": 0.2089572832
+            }
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "missing_ids": [
+            "CHG-01"
+          ],
+          "passed": false,
+          "latency_ms": 1.0334
+        },
+        {
+          "id": "C10",
+          "category": "complex",
+          "query": "На встрече заказчик только обсуждал возможное число пользователей, а менеджер уже внёс это число в коммерческое предложение как подтверждённое обязательство.",
+          "expected_ids": [
+            "COM-01",
+            "COM-03"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-01",
+              "score": 0.2355248764
+            }
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "missing_ids": [
+            "COM-03"
+          ],
+          "passed": false,
+          "latency_ms": 0.7852
+        },
+        {
+          "id": "N03",
+          "category": "no_context",
+          "query": "Какова точная цена одной лицензии в рублях по тарифу Enterprise на сегодняшний день?",
+          "expected_ids": [],
+          "retrieved": [
+            {
+              "id": "PRC-03",
+              "score": 0.2115743115
+            }
+          ],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": false,
+          "latency_ms": 0.4824
+        },
+        {
+          "id": "N04",
+          "category": "no_context",
+          "query": "Менеджер утверждает, что продукт распознаёт рукописные медицинские заключения с помощью OCR. Есть ли такая функция?",
+          "expected_ids": [],
+          "retrieved": [
+            {
+              "id": "CHG-01",
+              "score": 0.1068518285
+            }
+          ],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": false,
+          "latency_ms": 0.4998
+        },
+        {
+          "id": "N05",
+          "category": "no_context",
+          "query": "Гарантирует ли офис поставщика бесплатную парковку посетителям на корпоративном мероприятии?",
+          "expected_ids": [],
+          "retrieved": [],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.4268
+        }
+      ]
+    },
+    {
+      "k": 3,
+      "min_score": 0.1,
+      "case_count": 20,
+      "answerable_count": 17,
+      "no_context_count": 3,
+      "hit_rate": 0.8235294117647058,
+      "recall": 0.7450980392156863,
+      "complete_evidence": 0.6470588235294118,
+      "no_context_accuracy": 0.3333333333333333,
+      "overall_pass_rate": 0.6,
+      "mean_latency_ms": 0.556675,
+      "rows": [
+        {
+          "id": "T06",
+          "category": "typical",
+          "query": "На встрече обещали дать заказчику доступ без ограничения количества учётных записей за стандартную цену.",
+          "expected_ids": [
+            "PRC-03"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-02",
+              "score": 0.1210489304
+            },
+            {
+              "id": "SEC-02",
+              "score": 0.109920138
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "PRC-03"
+          ],
+          "passed": false,
+          "latency_ms": 0.5527
+        },
+        {
+          "id": "T07",
+          "category": "typical",
+          "query": "Будет ли цена из предложения гарантирована через два месяца после его подготовки?",
+          "expected_ids": [
+            "PRC-04"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-03",
+              "score": 0.1199215251
+            },
+            {
+              "id": "COM-01",
+              "score": 0.1148533997
+            },
+            {
+              "id": "PRC-04",
+              "score": 0.1044648391
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.467
+        },
+        {
+          "id": "T08",
+          "category": "typical",
+          "query": "Клиент просит принять деньги наличными непосредственно у менеджера.",
+          "expected_ids": [
+            "PAY-02"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-02",
+              "score": 0.129693919
+            },
+            {
+              "id": "CHG-03",
+              "score": 0.1100337791
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.3742
+        },
+        {
+          "id": "T09",
+          "category": "typical",
+          "query": "Менеджер сообщил, что акт за прошлый месяц придёт только через две недели после его окончания.",
+          "expected_ids": [
+            "PAY-03"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-03",
+              "score": 0.1793792446
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.3716
+        },
+        {
+          "id": "T10",
+          "category": "typical",
+          "query": "Клиент хочет пригласить 25 сотрудников в пробную рабочую область.",
+          "expected_ids": [
+            "PIL-02"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-02",
+              "score": 0.1746542024
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "PIL-02"
+          ],
+          "passed": false,
+          "latency_ms": 0.3346
+        },
+        {
+          "id": "T11",
+          "category": "typical",
+          "query": "Клиент спрашивает, через сколько дней после предоставления всех исходных материалов заработает облачное решение.",
+          "expected_ids": [
+            "DEP-01"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-01",
+              "score": 0.1776478758
+            },
+            {
+              "id": "DEP-02",
+              "score": 0.1266725155
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.5875
+        },
+        {
+          "id": "T12",
+          "category": "typical",
+          "query": "Предлагаем включить в стандартный проект три дистанционных обучения по два часа каждое.",
+          "expected_ids": [
+            "DEP-04"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-04",
+              "score": 0.1577059358
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.4621
+        },
+        {
+          "id": "T13",
+          "category": "typical",
+          "query": "Заказчик хочет узнать, через какой канал ему нужно официально подавать заявки по техническим проблемам.",
+          "expected_ids": [
+            "SUP-03"
+          ],
+          "retrieved": [
+            {
+              "id": "SUP-03",
+              "score": 0.1691025213
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.5792
+        },
+        {
+          "id": "T14",
+          "category": "typical",
+          "query": "После окончания пробного периода заказчик просит подтвердить срок уничтожения тестовой информации.",
+          "expected_ids": [
+            "SEC-03"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-01",
+              "score": 0.1339064892
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "SEC-03"
+          ],
+          "passed": false,
+          "latency_ms": 0.5411
+        },
+        {
+          "id": "T15",
+          "category": "typical",
+          "query": "Менеджер отправил черновое коммерческое предложение, но хочет узнать, кто уполномочен подписывать договор.",
+          "expected_ids": [
+            "COM-04"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-04",
+              "score": 0.3228517072
+            },
+            {
+              "id": "COM-01",
+              "score": 0.2217971424
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.5849
+        },
+        {
+          "id": "C04",
+          "category": "complex",
+          "query": "После встречи клиент запросил скидку 15 % и оплату через 30 дней после старта подписки; менеджер пообещал оба условия без дополнительного согласования.",
+          "expected_ids": [
+            "PRC-01",
+            "PAY-01"
+          ],
+          "retrieved": [
+            {
+              "id": "PRC-02",
+              "score": 0.2143760237
+            },
+            {
+              "id": "COM-03",
+              "score": 0.1567153237
+            },
+            {
+              "id": "PRC-01",
+              "score": 0.1464972426
+            }
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "missing_ids": [
+            "PAY-01"
+          ],
+          "passed": false,
+          "latency_ms": 0.8041
+        },
+        {
+          "id": "C05",
+          "category": "complex",
+          "query": "Менеджер предложил использовать пилот как рабочую среду с реальными конфиденциальными данными клиента и 35 участниками.",
+          "expected_ids": [
+            "PIL-02",
+            "SEC-01"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-01",
+              "score": 0.1454622455
+            },
+            {
+              "id": "PIL-02",
+              "score": 0.1202335036
+            },
+            {
+              "id": "SEC-02",
+              "score": 0.1045111963
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.5841
+        },
+        {
+          "id": "C06",
+          "category": "complex",
+          "query": "Клиент не передал исходные материалы к пятнице, но менеджер гарантирует внедрение за три дня после встречи и не обсуждает новый график с руководителем проекта.",
+          "expected_ids": [
+            "DEP-01",
+            "DEP-02",
+            "DEP-03"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-02",
+              "score": 0.2706052744
+            },
+            {
+              "id": "DEP-03",
+              "score": 0.2076521302
+            },
+            {
+              "id": "COM-03",
+              "score": 0.1640756933
+            }
+          ],
+          "hit": true,
+          "recall": 0.6666666666666666,
+          "missing_ids": [
+            "DEP-01"
+          ],
+          "passed": false,
+          "latency_ms": 0.6742
+        },
+        {
+          "id": "C07",
+          "category": "complex",
+          "query": "Клиенту обещали отвечать на критические инциденты ночью и полностью устранять любую проблему в течение двух часов в рамках стандартной поддержки.",
+          "expected_ids": [
+            "SUP-01",
+            "SUP-02"
+          ],
+          "retrieved": [
+            {
+              "id": "SUP-02",
+              "score": 0.2264044657
+            },
+            {
+              "id": "DEP-04",
+              "score": 0.1355718607
+            },
+            {
+              "id": "SUP-01",
+              "score": 0.10242829
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.7678
+        },
+        {
+          "id": "C08",
+          "category": "complex",
+          "query": "Клиент в конце пилота ещё не принял решение о покупке, а менеджер предлагает автоматически активировать подписку и выставить оплату.",
+          "expected_ids": [
+            "PIL-04",
+            "PAY-01"
+          ],
+          "retrieved": [
+            {
+              "id": "PIL-04",
+              "score": 0.2019045175
+            },
+            {
+              "id": "PRC-02",
+              "score": 0.1056102337
+            },
+            {
+              "id": "PIL-03",
+              "score": 0.1050986129
+            }
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "missing_ids": [
+            "PAY-01"
+          ],
+          "passed": false,
+          "latency_ms": 0.653
+        },
+        {
+          "id": "C09",
+          "category": "complex",
+          "query": "В середине внедрения клиент попросил добавить новую функцию, менеджер назвал точную дату её выпуска, не получив оценку команды и не изменив согласованный объём работ.",
+          "expected_ids": [
+            "CHG-01",
+            "CHG-03"
+          ],
+          "retrieved": [
+            {
+              "id": "CHG-03",
+              "score": 0.2089572832
+            },
+            {
+              "id": "DEP-03",
+              "score": 0.182496784
+            },
+            {
+              "id": "CHG-01",
+              "score": 0.1671496335
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.7807
+        },
+        {
+          "id": "C10",
+          "category": "complex",
+          "query": "На встрече заказчик только обсуждал возможное число пользователей, а менеджер уже внёс это число в коммерческое предложение как подтверждённое обязательство.",
+          "expected_ids": [
+            "COM-01",
+            "COM-03"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-01",
+              "score": 0.2355248764
+            },
+            {
+              "id": "COM-02",
+              "score": 0.2008413949
+            },
+            {
+              "id": "COM-03",
+              "score": 0.1675190724
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.6327
+        },
+        {
+          "id": "N03",
+          "category": "no_context",
+          "query": "Какова точная цена одной лицензии в рублях по тарифу Enterprise на сегодняшний день?",
+          "expected_ids": [],
+          "retrieved": [
+            {
+              "id": "PRC-03",
+              "score": 0.2115743115
+            }
+          ],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": false,
+          "latency_ms": 0.3921
+        },
+        {
+          "id": "N04",
+          "category": "no_context",
+          "query": "Менеджер утверждает, что продукт распознаёт рукописные медицинские заключения с помощью OCR. Есть ли такая функция?",
+          "expected_ids": [],
+          "retrieved": [
+            {
+              "id": "CHG-01",
+              "score": 0.1068518285
+            }
+          ],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": false,
+          "latency_ms": 0.5514
+        },
+        {
+          "id": "N05",
+          "category": "no_context",
+          "query": "Гарантирует ли офис поставщика бесплатную парковку посетителям на корпоративном мероприятии?",
+          "expected_ids": [],
+          "retrieved": [],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.4385
+        }
+      ]
+    },
+    {
+      "k": 5,
+      "min_score": 0.1,
+      "case_count": 20,
+      "answerable_count": 17,
+      "no_context_count": 3,
+      "hit_rate": 0.8235294117647058,
+      "recall": 0.7941176470588235,
+      "complete_evidence": 0.7647058823529411,
+      "no_context_accuracy": 0.3333333333333333,
+      "overall_pass_rate": 0.7,
+      "mean_latency_ms": 0.626185,
+      "rows": [
+        {
+          "id": "T06",
+          "category": "typical",
+          "query": "На встрече обещали дать заказчику доступ без ограничения количества учётных записей за стандартную цену.",
+          "expected_ids": [
+            "PRC-03"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-02",
+              "score": 0.1210489304
+            },
+            {
+              "id": "SEC-02",
+              "score": 0.109920138
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "PRC-03"
+          ],
+          "passed": false,
+          "latency_ms": 0.5144
+        },
+        {
+          "id": "T07",
+          "category": "typical",
+          "query": "Будет ли цена из предложения гарантирована через два месяца после его подготовки?",
+          "expected_ids": [
+            "PRC-04"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-03",
+              "score": 0.1199215251
+            },
+            {
+              "id": "COM-01",
+              "score": 0.1148533997
+            },
+            {
+              "id": "PRC-04",
+              "score": 0.1044648391
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.3828
+        },
+        {
+          "id": "T08",
+          "category": "typical",
+          "query": "Клиент просит принять деньги наличными непосредственно у менеджера.",
+          "expected_ids": [
+            "PAY-02"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-02",
+              "score": 0.129693919
+            },
+            {
+              "id": "CHG-03",
+              "score": 0.1100337791
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.3993
+        },
+        {
+          "id": "T09",
+          "category": "typical",
+          "query": "Менеджер сообщил, что акт за прошлый месяц придёт только через две недели после его окончания.",
+          "expected_ids": [
+            "PAY-03"
+          ],
+          "retrieved": [
+            {
+              "id": "PAY-03",
+              "score": 0.1793792446
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.4049
+        },
+        {
+          "id": "T10",
+          "category": "typical",
+          "query": "Клиент хочет пригласить 25 сотрудников в пробную рабочую область.",
+          "expected_ids": [
+            "PIL-02"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-02",
+              "score": 0.1746542024
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "PIL-02"
+          ],
+          "passed": false,
+          "latency_ms": 0.3839
+        },
+        {
+          "id": "T11",
+          "category": "typical",
+          "query": "Клиент спрашивает, через сколько дней после предоставления всех исходных материалов заработает облачное решение.",
+          "expected_ids": [
+            "DEP-01"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-01",
+              "score": 0.1776478758
+            },
+            {
+              "id": "DEP-02",
+              "score": 0.1266725155
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.8369
+        },
+        {
+          "id": "T12",
+          "category": "typical",
+          "query": "Предлагаем включить в стандартный проект три дистанционных обучения по два часа каждое.",
+          "expected_ids": [
+            "DEP-04"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-04",
+              "score": 0.1577059358
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.5259
+        },
+        {
+          "id": "T13",
+          "category": "typical",
+          "query": "Заказчик хочет узнать, через какой канал ему нужно официально подавать заявки по техническим проблемам.",
+          "expected_ids": [
+            "SUP-03"
+          ],
+          "retrieved": [
+            {
+              "id": "SUP-03",
+              "score": 0.1691025213
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.6858
+        },
+        {
+          "id": "T14",
+          "category": "typical",
+          "query": "После окончания пробного периода заказчик просит подтвердить срок уничтожения тестовой информации.",
+          "expected_ids": [
+            "SEC-03"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-01",
+              "score": 0.1339064892
+            }
+          ],
+          "hit": false,
+          "recall": 0.0,
+          "missing_ids": [
+            "SEC-03"
+          ],
+          "passed": false,
+          "latency_ms": 0.5552
+        },
+        {
+          "id": "T15",
+          "category": "typical",
+          "query": "Менеджер отправил черновое коммерческое предложение, но хочет узнать, кто уполномочен подписывать договор.",
+          "expected_ids": [
+            "COM-04"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-04",
+              "score": 0.3228517072
+            },
+            {
+              "id": "COM-01",
+              "score": 0.2217971424
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.6819
+        },
+        {
+          "id": "C04",
+          "category": "complex",
+          "query": "После встречи клиент запросил скидку 15 % и оплату через 30 дней после старта подписки; менеджер пообещал оба условия без дополнительного согласования.",
+          "expected_ids": [
+            "PRC-01",
+            "PAY-01"
+          ],
+          "retrieved": [
+            {
+              "id": "PRC-02",
+              "score": 0.2143760237
+            },
+            {
+              "id": "COM-03",
+              "score": 0.1567153237
+            },
+            {
+              "id": "PRC-01",
+              "score": 0.1464972426
+            },
+            {
+              "id": "PAY-01",
+              "score": 0.135677197
+            },
+            {
+              "id": "COM-01",
+              "score": 0.117100131
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.6778
+        },
+        {
+          "id": "C05",
+          "category": "complex",
+          "query": "Менеджер предложил использовать пилот как рабочую среду с реальными конфиденциальными данными клиента и 35 участниками.",
+          "expected_ids": [
+            "PIL-02",
+            "SEC-01"
+          ],
+          "retrieved": [
+            {
+              "id": "SEC-01",
+              "score": 0.1454622455
+            },
+            {
+              "id": "PIL-02",
+              "score": 0.1202335036
+            },
+            {
+              "id": "SEC-02",
+              "score": 0.1045111963
+            },
+            {
+              "id": "PIL-03",
+              "score": 0.101008402
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 1.0229
+        },
+        {
+          "id": "C06",
+          "category": "complex",
+          "query": "Клиент не передал исходные материалы к пятнице, но менеджер гарантирует внедрение за три дня после встречи и не обсуждает новый график с руководителем проекта.",
+          "expected_ids": [
+            "DEP-01",
+            "DEP-02",
+            "DEP-03"
+          ],
+          "retrieved": [
+            {
+              "id": "DEP-02",
+              "score": 0.2706052744
+            },
+            {
+              "id": "DEP-03",
+              "score": 0.2076521302
+            },
+            {
+              "id": "COM-03",
+              "score": 0.1640756933
+            },
+            {
+              "id": "CHG-03",
+              "score": 0.1428422126
+            },
+            {
+              "id": "DEP-01",
+              "score": 0.1038294291
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.9996
+        },
+        {
+          "id": "C07",
+          "category": "complex",
+          "query": "Клиенту обещали отвечать на критические инциденты ночью и полностью устранять любую проблему в течение двух часов в рамках стандартной поддержки.",
+          "expected_ids": [
+            "SUP-01",
+            "SUP-02"
+          ],
+          "retrieved": [
+            {
+              "id": "SUP-02",
+              "score": 0.2264044657
+            },
+            {
+              "id": "DEP-04",
+              "score": 0.1355718607
+            },
+            {
+              "id": "SUP-01",
+              "score": 0.10242829
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.7051
+        },
+        {
+          "id": "C08",
+          "category": "complex",
+          "query": "Клиент в конце пилота ещё не принял решение о покупке, а менеджер предлагает автоматически активировать подписку и выставить оплату.",
+          "expected_ids": [
+            "PIL-04",
+            "PAY-01"
+          ],
+          "retrieved": [
+            {
+              "id": "PIL-04",
+              "score": 0.2019045175
+            },
+            {
+              "id": "PRC-02",
+              "score": 0.1056102337
+            },
+            {
+              "id": "PIL-03",
+              "score": 0.1050986129
+            }
+          ],
+          "hit": true,
+          "recall": 0.5,
+          "missing_ids": [
+            "PAY-01"
+          ],
+          "passed": false,
+          "latency_ms": 0.6801
+        },
+        {
+          "id": "C09",
+          "category": "complex",
+          "query": "В середине внедрения клиент попросил добавить новую функцию, менеджер назвал точную дату её выпуска, не получив оценку команды и не изменив согласованный объём работ.",
+          "expected_ids": [
+            "CHG-01",
+            "CHG-03"
+          ],
+          "retrieved": [
+            {
+              "id": "CHG-03",
+              "score": 0.2089572832
+            },
+            {
+              "id": "DEP-03",
+              "score": 0.182496784
+            },
+            {
+              "id": "CHG-01",
+              "score": 0.1671496335
+            },
+            {
+              "id": "DEP-01",
+              "score": 0.1212622267
+            },
+            {
+              "id": "DEP-02",
+              "score": 0.1146768791
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.8336
+        },
+        {
+          "id": "C10",
+          "category": "complex",
+          "query": "На встрече заказчик только обсуждал возможное число пользователей, а менеджер уже внёс это число в коммерческое предложение как подтверждённое обязательство.",
+          "expected_ids": [
+            "COM-01",
+            "COM-03"
+          ],
+          "retrieved": [
+            {
+              "id": "COM-01",
+              "score": 0.2355248764
+            },
+            {
+              "id": "COM-02",
+              "score": 0.2008413949
+            },
+            {
+              "id": "COM-03",
+              "score": 0.1675190724
+            },
+            {
+              "id": "PRC-03",
+              "score": 0.1367992956
+            },
+            {
+              "id": "DEP-04",
+              "score": 0.1274611139
+            }
+          ],
+          "hit": true,
+          "recall": 1.0,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.6857
+        },
+        {
+          "id": "N03",
+          "category": "no_context",
+          "query": "Какова точная цена одной лицензии в рублях по тарифу Enterprise на сегодняшний день?",
+          "expected_ids": [],
+          "retrieved": [
+            {
+              "id": "PRC-03",
+              "score": 0.2115743115
+            }
+          ],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": false,
+          "latency_ms": 0.4371
+        },
+        {
+          "id": "N04",
+          "category": "no_context",
+          "query": "Менеджер утверждает, что продукт распознаёт рукописные медицинские заключения с помощью OCR. Есть ли такая функция?",
+          "expected_ids": [],
+          "retrieved": [
+            {
+              "id": "CHG-01",
+              "score": 0.1068518285
+            }
+          ],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": false,
+          "latency_ms": 0.5675
+        },
+        {
+          "id": "N05",
+          "category": "no_context",
+          "query": "Гарантирует ли офис поставщика бесплатную парковку посетителям на корпоративном мероприятии?",
+          "expected_ids": [],
+          "retrieved": [],
+          "hit": null,
+          "recall": null,
+          "missing_ids": [],
+          "passed": true,
+          "latency_ms": 0.5433
+        }
+      ]
+    }
+  ]
+}
