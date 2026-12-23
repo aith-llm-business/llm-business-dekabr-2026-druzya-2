@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="720" viewBox="0 0 1050 720" font-family="Arial, sans-serif">
+<rect width="1050" height="720" fill="#ffffff"/>
+<text x="105.00" y="35.00" text-anchor="start" font-size="22" fill="#23374a">Полные месячные расходы: API и собственный сервер</text>
+<line x1="105.00" y1="80.00" x2="105.00" y2="510.00" stroke="#bac7d1" stroke-width="1" />
+<text x="105.00" y="534.00" text-anchor="middle" font-size="13" fill="#23374a">0</text>
+<line x1="105.00" y1="510.00" x2="915.00" y2="510.00" stroke="#bac7d1" stroke-width="1" />
+<text x="97.00" y="514.00" text-anchor="end" font-size="13" fill="#23374a">$0.0</text>
+<line x1="267.00" y1="80.00" x2="267.00" y2="510.00" stroke="#bac7d1" stroke-width="1" />
+<text x="267.00" y="534.00" text-anchor="middle" font-size="13" fill="#23374a">5,691</text>
+<line x1="105.00" y1="424.00" x2="915.00" y2="424.00" stroke="#bac7d1" stroke-width="1" />
+<text x="97.00" y="428.00" text-anchor="end" font-size="13" fill="#23374a">$52.3</text>
+<line x1="429.00" y1="80.00" x2="429.00" y2="510.00" stroke="#bac7d1" stroke-width="1" />
+<text x="429.00" y="534.00" text-anchor="middle" font-size="13" fill="#23374a">11,383</text>
+<line x1="105.00" y1="338.00" x2="915.00" y2="338.00" stroke="#bac7d1" stroke-width="1" />
+<text x="97.00" y="342.00" text-anchor="end" font-size="13" fill="#23374a">$104.6</text>
+<line x1="591.00" y1="80.00" x2="591.00" y2="510.00" stroke="#bac7d1" stroke-width="1" />
+<text x="591.00" y="534.00" text-anchor="middle" font-size="13" fill="#23374a">17,074</text>
+<line x1="105.00" y1="252.00" x2="915.00" y2="252.00" stroke="#bac7d1" stroke-width="1" />
+<text x="97.00" y="256.00" text-anchor="end" font-size="13" fill="#23374a">$156.9</text>
+<line x1="753.00" y1="80.00" x2="753.00" y2="510.00" stroke="#bac7d1" stroke-width="1" />
+<text x="753.00" y="534.00" text-anchor="middle" font-size="13" fill="#23374a">22,765</text>
+<line x1="105.00" y1="166.00" x2="915.00" y2="166.00" stroke="#bac7d1" stroke-width="1" />
+<text x="97.00" y="170.00" text-anchor="end" font-size="13" fill="#23374a">$209.2</text>
+<line x1="915.00" y1="80.00" x2="915.00" y2="510.00" stroke="#bac7d1" stroke-width="1" />
+<text x="915.00" y="534.00" text-anchor="middle" font-size="13" fill="#23374a">28,457</text>
+<line x1="105.00" y1="80.00" x2="915.00" y2="80.00" stroke="#bac7d1" stroke-width="1" />
+<text x="97.00" y="84.00" text-anchor="end" font-size="13" fill="#23374a">$261.6</text>
+<text x="105.00" y="64.00" text-anchor="start" font-size="13" fill="#23374a">USD/месяц</text>
+<text x="915.00" y="562.00" text-anchor="end" font-size="15" fill="#23374a">Решённые задачи в месяц</text>
+<line x1="105.00" y1="510.00" x2="915.00" y2="482.33" stroke="#1769aa" stroke-width="3" />
+<line x1="105.00" y1="590.00" x2="133.00" y2="590.00" stroke="#1769aa" stroke-width="3" />
+<text x="140.00" y="594.00" text-anchor="start" font-size="13" fill="#23374a">google/gemma-4-26b-a4b-it ($0.59/мес при 1000)</text>
+<line x1="105.00" y1="510.00" x2="915.00" y2="478.40" stroke="#008571" stroke-width="3" />
+<line x1="510.00" y1="590.00" x2="538.00" y2="590.00" stroke="#008571" stroke-width="3" />
+<text x="545.00" y="594.00" text-anchor="start" font-size="13" fill="#23374a">google/gemma-4-31b-it ($0.68/мес при 1000)</text>
+<line x1="105.00" y1="510.00" x2="915.00" y2="471.94" stroke="#7358ae" stroke-width="3" />
+<line x1="105.00" y1="620.00" x2="133.00" y2="620.00" stroke="#7358ae" stroke-width="3" />
+<text x="140.00" y="624.00" text-anchor="start" font-size="13" fill="#23374a">openai/gpt-oss-20b ($0.81/мес при 1000)</text>
+<line x1="105.00" y1="510.00" x2="915.00" y2="469.37" stroke="#a6539b" stroke-width="3" />
+<line x1="510.00" y1="620.00" x2="538.00" y2="620.00" stroke="#a6539b" stroke-width="3" />
+<text x="545.00" y="624.00" text-anchor="start" font-size="13" fill="#23374a">gpt-6-luna ($0.87/мес при 1000)</text>
+<line x1="105.00" y1="510.00" x2="915.00" y2="479.38" stroke="#9a730d" stroke-width="3" />
+<line x1="105.00" y1="650.00" x2="133.00" y2="650.00" stroke="#9a730d" stroke-width="3" />
+<text x="140.00" y="654.00" text-anchor="start" font-size="13" fill="#23374a">amazon/nova-micro-v1 ($0.65/мес при 1000)</text>
+<line x1="105.00" y1="170.02" x2="809.35" y2="142.48" stroke="#d44d21" stroke-width="3" />
+<line x1="510.00" y1="650.00" x2="538.00" y2="650.00" stroke="#d44d21" stroke-width="3" />
+<text x="545.00" y="654.00" text-anchor="start" font-size="13" fill="#23374a">Свой сервер GPT-OSS 20B ($207.48/мес при 1000)</text>
+<line x1="133.46" y1="80.00" x2="133.46" y2="510.00" stroke="#405a68" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="137.46" y="95.00" text-anchor="start" font-size="11" fill="#405a68">Пилот: 1,000</text>
+<line x1="809.35" y1="80.00" x2="809.35" y2="510.00" stroke="#d44d21" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="805.35" y="95.00" text-anchor="end" font-size="11" fill="#d44d21">Предел: 24,745</text>
+<rect x="255" y="207" width="505" height="185" rx="8" fill="white" stroke="#bac7d1"/>
+<text x="275.00" y="232.00" text-anchor="start" font-size="15" fill="#23374a">Расходы API при 1,000 решениях в месяц, USD</text>
+<text x="275.00" y="258.00" text-anchor="start" font-size="13" fill="#23374a">google/gemma-4-26b-a4b-it</text>
+<line x1="478.00" y1="254.00" x2="607.41" y2="254.00" stroke="#1769aa" stroke-width="10" />
+<text x="739.00" y="258.00" text-anchor="end" font-size="13" fill="#23374a">0.5916</text>
+<text x="275.00" y="286.00" text-anchor="start" font-size="13" fill="#23374a">amazon/nova-micro-v1</text>
+<line x1="478.00" y1="282.00" x2="621.21" y2="282.00" stroke="#9a730d" stroke-width="10" />
+<text x="739.00" y="286.00" text-anchor="end" font-size="13" fill="#23374a">0.6547</text>
+<text x="275.00" y="314.00" text-anchor="start" font-size="13" fill="#23374a">google/gemma-4-31b-it</text>
+<line x1="478.00" y1="310.00" x2="625.80" y2="310.00" stroke="#008571" stroke-width="10" />
+<text x="739.00" y="314.00" text-anchor="end" font-size="13" fill="#23374a">0.6756</text>
+<text x="275.00" y="342.00" text-anchor="start" font-size="13" fill="#23374a">openai/gpt-oss-20b</text>
+<line x1="478.00" y1="338.00" x2="655.97" y2="338.00" stroke="#7358ae" stroke-width="10" />
+<text x="739.00" y="342.00" text-anchor="end" font-size="13" fill="#23374a">0.8136</text>
+<text x="275.00" y="370.00" text-anchor="start" font-size="13" fill="#23374a">gpt-6-luna</text>
+<line x1="478.00" y1="366.00" x2="668.00" y2="366.00" stroke="#a6539b" stroke-width="10" />
+<text x="739.00" y="370.00" text-anchor="end" font-size="13" fill="#23374a">0.8686</text>
+<text x="105.00" y="695.00" text-anchor="start" font-size="13" fill="#23374a">В пределах мощности одного сервера ни одна линия API не пересекается с линией сервера.</text>
+</svg>

@@ -1,7 +1,7 @@
 [project]
 name = "client-meeting-context"
 version = "0.1.0"
-description = "Context retrieval experiment for checkpoint 2 (offline and course API)"
+description = "Meeting commitments: retrieval, evidence validation and LLM cost comparison"
 requires-python = ">=3.11"
 dependencies = []
 

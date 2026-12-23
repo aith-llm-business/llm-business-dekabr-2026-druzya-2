@@ -1,0 +1,351 @@
+{
+  "monthly_solved_tasks": 1000,
+  "setup_cost_usd": 7.408e-05,
+  "models": [
+    {
+      "model": "google/gemma-4-26b-a4b-it",
+      "runs": 24,
+      "solved": 22,
+      "outcomes": {
+        "all_required_evidence": 16,
+        "missing_required_evidence": 2,
+        "appropriate_clarification": 6
+      },
+      "technical_errors": 0,
+      "call_count": 72,
+      "quantiles": {
+        "duration_s": {
+          "n": 24,
+          "missing": 0,
+          "p50": 6.8371905,
+          "p90": 8.2986694,
+          "p95": 8.993082649999998
+        },
+        "input_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 2128.0,
+          "p90": 2278.7,
+          "p95": 2279.0
+        },
+        "output_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 836.5,
+          "p90": 1274.5,
+          "p95": 1311.8999999999999
+        },
+        "total_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 2919.5,
+          "p90": 3482.6,
+          "p95": 3566.25
+        }
+      },
+      "known_cost_usd": 0.013012892,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.013012892,
+      "variable_usd_per_solved": 0.000591495090909091,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.5915691709090909,
+      "full_usd_per_solved": 0.0005915691709090909,
+      "cost_sources": {
+        "public_list_price": 48,
+        "usage.cost": 24
+      }
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "runs": 24,
+      "solved": 21,
+      "outcomes": {
+        "all_required_evidence": 15,
+        "missing_required_evidence": 3,
+        "appropriate_clarification": 6
+      },
+      "technical_errors": 0,
+      "call_count": 72,
+      "quantiles": {
+        "duration_s": {
+          "n": 24,
+          "missing": 0,
+          "p50": 7.8126435,
+          "p90": 9.2888804,
+          "p95": 9.914115999999998
+        },
+        "input_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 2116.5,
+          "p90": 2264.9,
+          "p95": 2279.85
+        },
+        "output_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 731.5,
+          "p90": 1209.9,
+          "p95": 1274.9499999999998
+        },
+        "total_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 2821.0,
+          "p90": 3353.9,
+          "p95": 3534.0999999999995
+        }
+      },
+      "known_cost_usd": 0.0141867965,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.0141867965,
+      "variable_usd_per_solved": 0.0006755617380952381,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.6756358180952381,
+      "full_usd_per_solved": 0.0006756358180952381,
+      "cost_sources": {
+        "public_list_price": 48,
+        "usage.cost": 24
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "runs": 24,
+      "solved": 20,
+      "outcomes": {
+        "all_required_evidence": 14,
+        "missing_required_evidence": 2,
+        "invalid_report_or_citation": 2,
+        "appropriate_clarification": 6
+      },
+      "technical_errors": 0,
+      "call_count": 72,
+      "quantiles": {
+        "duration_s": {
+          "n": 24,
+          "missing": 0,
+          "p50": 7.1220155,
+          "p90": 9.6732061,
+          "p95": 9.765787399999999
+        },
+        "input_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 2188.0,
+          "p90": 2316.4,
+          "p95": 2332.8
+        },
+        "output_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 1099.5,
+          "p90": 1902.1999999999998,
+          "p95": 1961.1999999999998
+        },
+        "total_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 3255.5,
+          "p90": 4126.9,
+          "p95": 4175.2
+        }
+      },
+      "known_cost_usd": 0.01626983,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.01626983,
+      "variable_usd_per_solved": 0.0008134914999999999,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.8135655799999999,
+      "full_usd_per_solved": 0.0008135655799999999,
+      "cost_sources": {
+        "public_list_price": 48,
+        "usage.cost": 24
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "runs": 24,
+      "solved": 21,
+      "outcomes": {
+        "all_required_evidence": 15,
+        "missing_required_evidence": 3,
+        "appropriate_clarification": 6
+      },
+      "technical_errors": 0,
+      "call_count": 72,
+      "quantiles": {
+        "duration_s": {
+          "n": 24,
+          "missing": 0,
+          "p50": 10.0157905,
+          "p90": 12.0221166,
+          "p95": 13.271101849999997
+        },
+        "input_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 2124.0,
+          "p90": 2267.1,
+          "p95": 2269.7
+        },
+        "output_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 1046.0,
+          "p90": 1619.5,
+          "p95": 1818.2499999999995
+        },
+        "total_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 3155.0,
+          "p90": 3839.1,
+          "p95": 4083.7499999999995
+        }
+      },
+      "known_cost_usd": 0.01823802,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.01823802,
+      "variable_usd_per_solved": 0.0008684771428571429,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.8685512228571428,
+      "full_usd_per_solved": 0.0008685512228571429,
+      "cost_sources": {
+        "public_list_price": 72
+      }
+    },
+    {
+      "model": "amazon/nova-micro-v1",
+      "runs": 24,
+      "solved": 18,
+      "outcomes": {
+        "all_required_evidence": 12,
+        "missing_required_evidence": 2,
+        "invalid_report_or_citation": 4,
+        "appropriate_clarification": 6
+      },
+      "technical_errors": 0,
+      "call_count": 72,
+      "quantiles": {
+        "duration_s": {
+          "n": 24,
+          "missing": 0,
+          "p50": 6.6801095,
+          "p90": 8.3767728,
+          "p95": 8.691796049999999
+        },
+        "input_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 2314.5,
+          "p90": 2410.8,
+          "p95": 2525.0499999999997
+        },
+        "output_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 832.5,
+          "p90": 1271.7,
+          "p95": 1351.0499999999997
+        },
+        "total_tokens": {
+          "n": 24,
+          "missing": 0,
+          "p50": 3091.0,
+          "p90": 3658.8,
+          "p95": 3747.25
+        }
+      },
+      "known_cost_usd": 0.011782725,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.011782725,
+      "variable_usd_per_solved": 0.0006545958333333333,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.6546699133333334,
+      "full_usd_per_solved": 0.0006546699133333333,
+      "cost_sources": {
+        "public_list_price": 48,
+        "usage.cost": 24
+      }
+    }
+  ],
+  "quantile_method": "linear interpolation, rank=(n-1)*p; all measured runs including errors",
+  "local_server": {
+    "config": {
+      "model": "openai/gpt-oss-20b",
+      "weights": "https://huggingface.co/openai/gpt-oss-20b",
+      "license": "Apache-2.0",
+      "license_source": "https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE",
+      "gpu": "NVIDIA GeForce RTX 4090 24 GB",
+      "hardware_spec_source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090.html",
+      "gpu_usd": 3500,
+      "gpu_price_source": "https://siliconcomps.com/gpu/rtx-4090/price-history/",
+      "rest_of_system_usd_assumption": 1000,
+      "ram_gb": 64,
+      "ssd_gb": 1000,
+      "amortization_months": 36,
+      "power_idle_kw_assumption": 0.08,
+      "power_active_kw_assumption": 0.48,
+      "electricity_usd_kwh": 0.1406,
+      "electricity_source": "https://www.eia.gov/electricity/monthly/update/print-version.php",
+      "hosting_usd_month_assumption": 20,
+      "maintenance_usd_month_assumption": 60,
+      "operating_hours_month": 160,
+      "utilization_limit": 0.6,
+      "benchmark_prefill_tok_s": 8022.33,
+      "benchmark_decode_tok_s": 221.95,
+      "benchmark_source": "https://ondeviceworks.com/gpt-oss-20b-benchmarks-mac-pc.html",
+      "planning_prefill_tok_s": 4000,
+      "planning_decode_tok_s": 110,
+      "generation_overhead_seconds_assumption": 0.5,
+      "notes": "US commercial electricity reference for USD scenario, not a quote for a specific office. RTX 4090 used asking-price median on 22 Dec 2026; remaining parts, office space and maintenance are planning assumptions. MXFP4 native weights, 64 GB RAM, 1 TB NVMe, compatible motherboard/CPU, adequately sized power supply and cooling. Performance uses approx. 50% of published single-GPU benchmark. Serial full-pipeline throughput, max 60% of working hours to allow peak arrivals. External query embeddings and reranker remain paid; output success and token lengths assumed identical to observed API gpt-oss-20b."
+    },
+    "generation_calls": 24,
+    "solved_assumed": 20,
+    "max_generation_input_tokens": 648,
+    "max_generation_total_tokens": 1929,
+    "serial_seconds_per_solved": 13.966449195454544,
+    "gpu_seconds_per_solved": 7.316967045454545,
+    "capacity_solved_per_month": 24745,
+    "capex_usd": 4500,
+    "monthly_amortization_usd": 125.0,
+    "idle_electricity_usd_month": 1.7996800000000002,
+    "fixed_usd_month": 206.79975408,
+    "external_usd_per_solved": 0.000562816,
+    "variable_electricity_usd_per_solved": 0.00011430728517676766,
+    "variable_usd_per_solved": 0.0006771232851767677,
+    "monthly_usd_expected_load": 207.4768773651768,
+    "intersections": [
+      {
+        "api_model": "google/gemma-4-26b-a4b-it",
+        "theoretical_break_even_tasks": null,
+        "within_capacity": false,
+        "profitable_integer_tasks_from": null
+      },
+      {
+        "api_model": "google/gemma-4-31b-it",
+        "theoretical_break_even_tasks": null,
+        "within_capacity": false,
+        "profitable_integer_tasks_from": null
+      },
+      {
+        "api_model": "openai/gpt-oss-20b",
+        "theoretical_break_even_tasks": 1516480.0702866488,
+        "within_capacity": false,
+        "profitable_integer_tasks_from": null
+      },
+      {
+        "api_model": "gpt-6-luna",
+        "theoretical_break_even_tasks": 1080718.6356567973,
+        "within_capacity": false,
+        "profitable_integer_tasks_from": null
+      },
+      {
+        "api_model": "amazon/nova-micro-v1",
+        "theoretical_break_even_tasks": null,
+        "within_capacity": false,
+        "profitable_integer_tasks_from": null
+      }
+    ]
+  }
+}
