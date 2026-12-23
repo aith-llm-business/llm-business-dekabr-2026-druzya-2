@@ -1,0 +1,794 @@
+{
+  "monthly_solved_tasks": 1000,
+  "setup_cost_usd": 7.408e-05,
+  "models": [
+    {
+      "model": "claude-haiku-5-5",
+      "runs": 4,
+      "solved": 3,
+      "outcomes": {
+        "all_required_evidence": 2,
+        "pipeline_error": 1,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 1,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 13.505991,
+          "p90": 14.6994787,
+          "p95": 14.73913435
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2356.0,
+          "p90": 2496.4,
+          "p95": 2525.2
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2669.5,
+          "p90": 2866.3,
+          "p95": 2872.15
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 5121.5,
+          "p90": 5224.7,
+          "p95": 5232.35
+        }
+      },
+      "known_cost_usd": 0.00545518,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.00545518,
+      "variable_usd_per_solved": 0.0018183933333333331,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 1.8184674133333332,
+      "full_usd_per_solved": 0.001818467413333333,
+      "cost_sources": {
+        "public_list_price": 12
+      }
+    },
+    {
+      "model": "amazon/nova-micro-v1",
+      "runs": 4,
+      "solved": 3,
+      "outcomes": {
+        "all_required_evidence": 2,
+        "missing_required_evidence": 1,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 5.9376695,
+          "p90": 6.6352573,
+          "p95": 6.66834565
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2344.0,
+          "p90": 2486.5,
+          "p95": 2515.75
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 873.5,
+          "p90": 1206.6000000000001,
+          "p95": 1264.7999999999997
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3315.0,
+          "p90": 3578.2,
+          "p95": 3625.6
+        }
+      },
+      "known_cost_usd": 0.00211547,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.00211547,
+      "variable_usd_per_solved": 0.0007051566666666666,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.7052307466666666,
+      "full_usd_per_solved": 0.0007052307466666666,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "openai/gpt-oss-20b",
+      "runs": 4,
+      "solved": 4,
+      "outcomes": {
+        "all_required_evidence": 3,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 5.9660905,
+          "p90": 7.899732,
+          "p95": 8.1711795
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2203.0,
+          "p90": 2312.0,
+          "p95": 2334.5
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 1339.5,
+          "p90": 1410.9,
+          "p95": 1423.95
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3542.5,
+          "p90": 3722.9,
+          "p95": 3758.45
+        }
+      },
+      "known_cost_usd": 0.0028791299999999997,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.0028791299999999997,
+      "variable_usd_per_solved": 0.0007197824999999999,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.7198565799999999,
+      "full_usd_per_solved": 0.0007198565799999999,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "amazon/nova-lite-v1",
+      "runs": 4,
+      "solved": 3,
+      "outcomes": {
+        "all_required_evidence": 2,
+        "invalid_report_or_citation": 1,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 6.591348,
+          "p90": 8.2074969,
+          "p95": 8.49907545
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2344.0,
+          "p90": 2486.5,
+          "p95": 2515.75
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 1062.0,
+          "p90": 1518.2,
+          "p95": 1598.6
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3503.5,
+          "p90": 3878.1,
+          "p95": 3953.5499999999997
+        }
+      },
+      "known_cost_usd": 0.00268804,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.0026880399999999996,
+      "variable_usd_per_solved": 0.0008960133333333332,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.8960874133333332,
+      "full_usd_per_solved": 0.0008960874133333332,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "amazon/nova-2-lite-v1",
+      "runs": 4,
+      "solved": 3,
+      "outcomes": {
+        "all_required_evidence": 2,
+        "invalid_report_or_citation": 1,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 5.9369755,
+          "p90": 6.6913143,
+          "p95": 6.8481121499999995
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2200.5,
+          "p90": 2318.2,
+          "p95": 2343.1
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 959.0,
+          "p90": 1205.6000000000001,
+          "p95": 1254.8
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3244.0,
+          "p90": 3455.3,
+          "p95": 3479.15
+        }
+      },
+      "known_cost_usd": 0.00639367,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.006393670000000001,
+      "variable_usd_per_solved": 0.0021312233333333334,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 2.1312974133333333,
+      "full_usd_per_solved": 0.002131297413333333,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "runs": 4,
+      "solved": 2,
+      "outcomes": {
+        "all_required_evidence": 1,
+        "pipeline_error": 2,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 2,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 11.0928525,
+          "p90": 11.302912000000001,
+          "p95": 11.320168
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2223.5,
+          "p90": 2339.5,
+          "p95": 2364.25
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2419.5,
+          "p90": 2691.0,
+          "p95": 2734.5
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 4700.5,
+          "p90": 4964.5,
+          "p95": 4983.25
+        }
+      },
+      "known_cost_usd": 0.0046396300000000005,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.0046396300000000005,
+      "variable_usd_per_solved": 0.0023198150000000002,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 2.3198890800000003,
+      "full_usd_per_solved": 0.0023198890800000004,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "google/gemini-4-hydrogen",
+      "runs": 4,
+      "solved": 3,
+      "outcomes": {
+        "all_required_evidence": 2,
+        "pipeline_error": 1,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 1,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 12.939726499999999,
+          "p90": 16.613405500000002,
+          "p95": 17.32744675
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2159.0,
+          "p90": 2272.2,
+          "p95": 2295.6
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2280.5,
+          "p90": 2748.7000000000003,
+          "p95": 2811.85
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 4521.5,
+          "p90": 4952.9,
+          "p95": 4991.45
+        }
+      },
+      "known_cost_usd": 0.04743948,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.047439480000000006,
+      "variable_usd_per_solved": 0.015813160000000003,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 15.813234080000003,
+      "full_usd_per_solved": 0.015813234080000002,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "google/gemini-4-neon",
+      "runs": 4,
+      "solved": 2,
+      "outcomes": {
+        "all_required_evidence": 1,
+        "pipeline_error": 2,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 2,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 24.154263,
+          "p90": 27.6072976,
+          "p95": 28.3064893
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2159.0,
+          "p90": 2272.2,
+          "p95": 2295.6
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2557.0,
+          "p90": 2794.3,
+          "p95": 2828.65
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 4798.0,
+          "p90": 4952.3,
+          "p95": 4985.15
+        }
+      },
+      "known_cost_usd": 0.10737348000000001,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.10737348000000001,
+      "variable_usd_per_solved": 0.053686740000000004,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 53.68681408,
+      "full_usd_per_solved": 0.05368681408,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "google/gemma-4-31b-it",
+      "runs": 4,
+      "solved": 4,
+      "outcomes": {
+        "all_required_evidence": 3,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 5.199134000000001,
+          "p90": 7.2664122,
+          "p95": 7.600557599999999
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2146.0,
+          "p90": 2259.5,
+          "p95": 2282.75
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 872.5,
+          "p90": 1191.1000000000001,
+          "p95": 1241.05
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3101.0,
+          "p90": 3335.1,
+          "p95": 3383.5499999999997
+        }
+      },
+      "known_cost_usd": 0.002593505,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.002593505,
+      "variable_usd_per_solved": 0.00064837625,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.64845033,
+      "full_usd_per_solved": 0.0006484503299999999,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "google/gemma-4-26b-a4b-it",
+      "runs": 4,
+      "solved": 4,
+      "outcomes": {
+        "all_required_evidence": 3,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 5.567222,
+          "p90": 6.4680007,
+          "p95": 6.654314349999999
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2146.0,
+          "p90": 2259.2,
+          "p95": 2282.6
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 872.0,
+          "p90": 1188.6000000000001,
+          "p95": 1255.7999999999997
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3048.0,
+          "p90": 3346.8,
+          "p95": 3405.8999999999996
+        }
+      },
+      "known_cost_usd": 0.0023519275,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.0023519275,
+      "variable_usd_per_solved": 0.000587981875,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.588055955,
+      "full_usd_per_solved": 0.000588055955,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "openai/gpt-oss-120b",
+      "runs": 4,
+      "solved": 4,
+      "outcomes": {
+        "all_required_evidence": 3,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 6.3301075,
+          "p90": 7.5055039,
+          "p95": 7.63743295
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2186.0,
+          "p90": 2309.7,
+          "p95": 2335.35
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 1253.0,
+          "p90": 1577.8000000000002,
+          "p95": 1629.3999999999999
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3528.5,
+          "p90": 3813.5,
+          "p95": 3838.25
+        }
+      },
+      "known_cost_usd": 0.003055777,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.003055777,
+      "variable_usd_per_solved": 0.00076394425,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.76401833,
+      "full_usd_per_solved": 0.00076401833,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "qwen/qwen4-35b-a3b",
+      "runs": 4,
+      "solved": 2,
+      "outcomes": {
+        "pipeline_error": 2,
+        "all_required_evidence": 1,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 2,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 11.464711000000001,
+          "p90": 17.615897800000003,
+          "p95": 18.894633399999996
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2169.5,
+          "p90": 2276.3,
+          "p95": 2298.65
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2592.0,
+          "p90": 2802.4,
+          "p95": 2823.7
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 4838.5,
+          "p90": 4970.9,
+          "p95": 4991.45
+        }
+      },
+      "known_cost_usd": 0.00399209,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.00399209,
+      "variable_usd_per_solved": 0.001996045,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 1.9961190800000002,
+      "full_usd_per_solved": 0.0019961190800000003,
+      "cost_sources": {
+        "public_list_price": 8,
+        "usage.cost": 4
+      }
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "runs": 4,
+      "solved": 3,
+      "outcomes": {
+        "all_required_evidence": 2,
+        "missing_required_evidence": 1,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 10.935285,
+          "p90": 11.803722500000001,
+          "p95": 11.92566725
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2139.0,
+          "p90": 2248.0,
+          "p95": 2270.5
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 1159.0,
+          "p90": 1441.9,
+          "p95": 1480.4499999999998
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3377.0,
+          "p90": 3579.3,
+          "p95": 3616.65
+        }
+      },
+      "known_cost_usd": 0.01173598,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.01173598,
+      "variable_usd_per_solved": 0.003911993333333333,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 3.9120674133333333,
+      "full_usd_per_solved": 0.003912067413333334,
+      "cost_sources": {
+        "public_list_price": 12
+      }
+    },
+    {
+      "model": "gpt-6-luna",
+      "runs": 4,
+      "solved": 4,
+      "outcomes": {
+        "all_required_evidence": 3,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 0,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 8.224201,
+          "p90": 9.7039642,
+          "p95": 10.0083106
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2139.0,
+          "p90": 2248.0,
+          "p95": 2270.5
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 1193.0,
+          "p90": 1450.7,
+          "p95": 1503.35
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 3393.0,
+          "p90": 3625.9,
+          "p95": 3658.45
+        }
+      },
+      "known_cost_usd": 0.00337318,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.00337318,
+      "variable_usd_per_solved": 0.000843295,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 0.84336908,
+      "full_usd_per_solved": 0.00084336908,
+      "cost_sources": {
+        "public_list_price": 12
+      }
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "runs": 4,
+      "solved": 3,
+      "outcomes": {
+        "all_required_evidence": 2,
+        "pipeline_error": 1,
+        "appropriate_clarification": 1
+      },
+      "technical_errors": 1,
+      "call_count": 12,
+      "quantiles": {
+        "duration_s": {
+          "n": 4,
+          "missing": 0,
+          "p50": 17.001416499999998,
+          "p90": 18.4219541,
+          "p95": 18.48408605
+        },
+        "input_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2356.0,
+          "p90": 2496.4,
+          "p95": 2525.2
+        },
+        "output_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 2389.5,
+          "p90": 2567.1,
+          "p95": 2587.05
+        },
+        "total_tokens": {
+          "n": 4,
+          "missing": 0,
+          "p50": 4812.0,
+          "p90": 5010.3,
+          "p95": 5019.15
+        }
+      },
+      "known_cost_usd": 0.06773748,
+      "missing_cost_runs": 0,
+      "total_cost_usd": 0.06773748,
+      "variable_usd_per_solved": 0.02257916,
+      "fixed_usd_month": 7.408e-05,
+      "monthly_usd": 22.579234080000003,
+      "full_usd_per_solved": 0.022579234080000003,
+      "cost_sources": {
+        "public_list_price": 12
+      }
+    }
+  ],
+  "quantile_method": "linear interpolation, rank=(n-1)*p; all measured runs including errors",
+  "local_server": null
+}
