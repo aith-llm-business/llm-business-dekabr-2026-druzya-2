@@ -1,0 +1,33 @@
+{
+  "created_at_utc": "2026-12-31T19:52:33.349673+00:00",
+  "paid_calls": 0,
+  "targets": {
+    "disputa": {
+      "host": "disputa.ru",
+      "purpose": "unauthenticated HTTPS reachability",
+      "stage": "dns",
+      "reachable": false,
+      "error_type": "gaierror",
+      "errno": 11001,
+      "elapsed_s": 0.013
+    },
+    "vektor": {
+      "host": "9949715-ec95864.twc1.net",
+      "purpose": "unauthenticated HTTPS reachability",
+      "stage": "dns",
+      "reachable": false,
+      "error_type": "gaierror",
+      "errno": 11001,
+      "elapsed_s": 0.002
+    },
+    "control": {
+      "host": "github.com",
+      "purpose": "unauthenticated HTTPS reachability",
+      "stage": "dns",
+      "reachable": false,
+      "error_type": "gaierror",
+      "errno": 11001,
+      "elapsed_s": 0.002
+    }
+  }
+}

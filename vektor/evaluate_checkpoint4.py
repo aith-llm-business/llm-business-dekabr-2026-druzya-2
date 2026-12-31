@@ -14,7 +14,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from mvp_tests.auth_fixture import CREDS, login, request
+from contextlib import ExitStack
+from .acceptance_transport import CREDS, AcceptanceTransport
 from .webapp import App
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,19 +30,20 @@ def scrub(value):
     return value
 
 
-def run_case(case, mode, shared_budget=None):
+def run_case(case, mode, shared_budget=None, transport_mode='wsgi'):
     started = time.monotonic()
     row = {"id": case["id"], "scenario": case["scenario"], "checks": [], "responses": []}
     def check(name, value, expected=None, actual=None):
         row["checks"].append({"name": name, "passed": bool(value), "expected": expected, "actual": scrub(actual)})
-    with tempfile.TemporaryDirectory(prefix="vektor-cp4-") as directory:
+    with tempfile.TemporaryDirectory(prefix="vektor-cp4-") as directory, ExitStack() as stack:
         app = App(runtime=directory, credentials=CREDS, public=False, auth_required=True,
-                  allow_custom_live=True, optimized_pipeline=True, crm_config={"MVP_CRM_MODE": "demo"})
+                  allow_custom_live=True, optimized_pipeline=True, fast_pipeline=False, crm_config={"MVP_CRM_MODE": "demo"})
         if shared_budget is not None:
             app.factory.shared = shared_budget
-        headers = login(app, case["account"])
+        transport = stack.enter_context(AcceptanceTransport(transport_mode, app))
+        headers = transport.login(case["account"])
         def call(path, body=None):
-            code, raw, _ = request(app, path, body, headers)
+            code, raw, _ = transport.request(path, body, headers)
             data = json.loads(raw)
             row["responses"].append({"path": path, "http": code, "body": scrub(data)})
             return code, data
@@ -128,7 +130,8 @@ def run_case(case, mode, shared_budget=None):
                     check("Повтор идемпотентен", repeated == receipt)
                     # Reopen a new app against the same durable isolated database.
                     app = App(runtime=directory, credentials=CREDS, public=False, auth_required=True, crm_config={"MVP_CRM_MODE": "demo"})
-                    headers = login(app, case["account"])
+                    transport.restart(app)
+                    headers = transport.login(case["account"])
                     history = ok("/api/crm/history")
                     check("После перезапуска ровно одна операция", len(history) == 1 and history[0]["id"] == receipt["id"] and history[0]["tasks"] == receipt["tasks"])
                     note = ok("/api/crm/note", {"operation": receipt["id"]})
@@ -145,32 +148,52 @@ def run_case(case, mode, shared_budget=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--transport", choices=("wsgi", "http"), default="wsgi", help="HTTP runs an isolated real loopback WSGI server per case")
     parser.add_argument("--synthetic", action="store_true")
     parser.add_argument("--budget-usd", type=float, help="Aggregate conservative API reservation cap for all live cases")
+    parser.add_argument("--per-run-reserve-usd", type=float, default=0.45, help="Product per-meeting reservation cap (default matches release)")
     parser.add_argument("--output", type=Path, default=ROOT / "evaluation/checkpoint4_local.json")
     args = parser.parse_args()
     if args.live and (not args.synthetic or args.budget_usd is None or not math.isfinite(args.budget_usd) or not 0 < args.budget_usd <= 5):
         parser.error("Live mode is paid; requires explicit synthetic consent and --budget-usd in (0, 5].")
+    if not math.isfinite(args.per_run_reserve_usd) or not 0 < args.per_run_reserve_usd <= 5:
+        parser.error("Per-run reserve must be in (0, 5].")
     if args.output.exists():
         parser.error("Choose a new output path; prior results are immutable.")
     mode = "live" if args.live else "local"
     cases = json.loads(GOLD.read_text(encoding="utf8"))
     shared_budget = None
+    network_preflight = None
     if args.live:
+        from .network_diagnostics import probe, TARGETS
+        network_preflight = probe(TARGETS["disputa"])
+        if not network_preflight["reachable"]:
+            result = {"created_at_utc": datetime.now(timezone.utc).isoformat(), "analysis_mode": mode, "transport": args.transport,
+                      "status": "blocked_before_run", "network_preflight": network_preflight, "paid_calls": 0,
+                      "gold_sha256": hashlib.sha256(GOLD.read_bytes()).hexdigest(), "planned": [c["id"] for c in cases],
+                      "runs": [], "task_success_rate": None}
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+            print("BLOCKED: unauthenticated network preflight failed; no model calls made.", network_preflight)
+            return 2
         from .live import Budget, live_settings
         live_settings()  # Fail before any request if credentials are missing.
         shared_budget = Budget(args.budget_usd, min_call_interval=2.0, retry_429=0)
-        os.environ["MVP_RUN_RESERVE_USD"] = str(args.budget_usd)
+        os.environ["MVP_RUN_RESERVE_USD"] = str(min(args.per_run_reserve_usd, args.budget_usd))
+        os.environ["MVP_VERIFICATION_WORKERS"] = "3"
     data = {"created_at_utc": datetime.now(timezone.utc).isoformat(), "analysis_mode": mode,
-            "crm_mode": "demo", "email_mode": "llm" if args.live else "template", "gold_sha256": hashlib.sha256(GOLD.read_bytes()).hexdigest(),
+            "transport": args.transport, "network_preflight": network_preflight, "crm_mode": "demo", "email_mode": "llm" if args.live else "template", "gold_sha256": hashlib.sha256(GOLD.read_bytes()).hexdigest(),
             "planned": [c["id"] for c in cases], "runs": []}
     if shared_budget is not None:
         data["aggregate_reservation_cap_usd"] = args.budget_usd
+        data["per_run_reservation_cap_usd"] = min(args.per_run_reserve_usd, args.budget_usd)
+        data["runtime_profile"] = "optimized; 3 verification workers"
     def save():
         n = sum(r["passed"] for r in data["runs"])
         data["passed"] = n
         data["total"] = len(cases)
-        data["task_success_rate"] = n / len(cases)
+        data["completed_case_rows"] = len(data["runs"])
+        data["status"] = "completed" if len(data["runs"]) == len(cases) else "in_progress"
+        data["task_success_rate"] = n / len(cases) if data["status"] == "completed" else None
         if shared_budget is not None:
             data["reserved_estimate_usd"] = round(shared_budget.reserved, 9)
         args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
@@ -180,14 +203,15 @@ def main():
             if shared_budget is not None and (shared_budget.stopped.is_set() or getattr(shared_budget, "rate_blocked_until", 0) > time.perf_counter()):
                 row = {"id": case["id"], "passed": False, "error": "Gateway or reservation cap stopped the experiment", "checks": [], "responses": []}
             else:
-                row = run_case(case, mode, shared_budget)
+                row = run_case(case, mode, shared_budget, args.transport)
         except Exception as exc:
             row = {"id": case["id"], "passed": False, "error": f"{type(exc).__name__}: {exc}", "checks": [], "responses": []}
         data["runs"].append(row)
         save()
         print(case["id"], "PASS" if row["passed"] else "FAIL", [c["name"] for c in row["checks"] if not c["passed"]], row.get("error", ""), flush=True)
     print(f"Task Success Rate: {data['passed']}/{data['total']} = {data['task_success_rate']:.1%}")
+    return 0 if data["passed"] == data["total"] else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

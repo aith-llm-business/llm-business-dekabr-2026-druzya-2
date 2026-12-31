@@ -1,0 +1,11 @@
+test_real_http_auth_and_subscription (mvp_tests.test_checkpoint4_transport.AcceptanceTransportTests.test_real_http_auth_and_subscription) ... ok
+test_configured_proxy_uses_gateway_transport_without_disclosing_address (mvp_tests.test_checkpoint4_transport.NetworkDiagnosticsTests.test_configured_proxy_uses_gateway_transport_without_disclosing_address) ... ok
+test_dns_failure_prevents_connection (mvp_tests.test_checkpoint4_transport.NetworkDiagnosticsTests.test_dns_failure_prevents_connection) ... ok
+test_tcp_denial_is_not_model_failure (mvp_tests.test_checkpoint4_transport.NetworkDiagnosticsTests.test_tcp_denial_is_not_model_failure) ... ok
+test_tls_verification_failure (mvp_tests.test_checkpoint4_transport.NetworkDiagnosticsTests.test_tls_verification_failure) ... ok
+test_unauthenticated_status_is_only_transport_evidence (mvp_tests.test_checkpoint4_transport.NetworkDiagnosticsTests.test_unauthenticated_status_is_only_transport_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.150s
+
+OK
