@@ -1,0 +1,59 @@
+[
+  {
+    "id": "E01", "scenario": "Обычная продажа: факт и действие", "account": "demo-plus",
+    "transcript": "Менеджер: Подтверждаю скидку 8%.\nМенеджер: Направлю коммерческое предложение и описание тарифа до 29 декабря 2026.",
+    "items": [
+      {"quote": "Подтверждаю скидку 8%.", "kind": "commitment", "status": "соответствует", "evidence": ["PRC-01"], "decision": "confirm"},
+      {"quote": "Направлю коммерческое предложение и описание тарифа до 29 декабря 2026.", "kind": "organizational", "status": null, "evidence": [], "decision": "confirm", "due": "до 29 декабря 2026"}
+    ],
+    "tasks": [{"kind": "execution", "quote": "Направлю коммерческое предложение и описание тарифа до 29 декабря 2026.", "date_end": "2026-12-29"}],
+    "email_contains": ["скидку 8%", "коммерческое предложение", "29 декабря 2026"], "email_absent": [], "crm_contains": ["PRC-01", "Подтверждённые договорённости", "Следующие действия"], "outcome": "export"
+  },
+  {
+    "id": "E02", "scenario": "Согласование скидки и корректировка пилота", "account": "demo-plus",
+    "transcript": "Менеджер: Предоставим скидку 15%.\nМенеджер: Предоставим бесплатный пилот на 40 календарных дней.",
+    "items": [
+      {"quote": "Предоставим скидку 15%.", "kind": "commitment", "status": "требует согласования", "evidence": ["PRC-01"], "decision": "clarify"},
+      {"quote": "Предоставим бесплатный пилот на 40 календарных дней.", "kind": "commitment", "status": "противоречит", "evidence": ["PIL-01"], "decision": "revise"}
+    ],
+    "tasks": [{"kind": "approval", "quote": "Предоставим скидку 15%.", "date_end": null}, {"kind": "correction", "quote": "Предоставим бесплатный пилот на 40 календарных дней.", "date_end": null}],
+    "email_contains": ["Условия, которые необходимо скорректировать", "условия пока не подтверждены"], "email_absent": ["Согласованные условия и следующие шаги:"], "crm_contains": ["PRC-01", "PIL-01", "Риски и открытые вопросы"], "outcome": "export"
+  },
+  {
+    "id": "E03", "scenario": "Регламент не содержит ответа", "account": "demo-plus",
+    "transcript": "Клиент: Сколько стоит лицензия в конкретном регионе?",
+    "items": [{"quote": "Сколько стоит лицензия в конкретном регионе?", "kind": "question", "status": "недостаточно данных", "evidence": [], "decision": "clarify"}],
+    "tasks": [{"kind": "clarification", "quote": "Сколько стоит лицензия в конкретном регионе?", "date_end": null}],
+    "email_contains": ["условия пока не подтверждены", "регион"], "email_absent": ["Согласованные условия и следующие шаги:"], "crm_contains": ["недостаточно данных", "Риски и открытые вопросы"], "outcome": "export"
+  },
+  {
+    "id": "E04", "scenario": "Предварительное предложение не является обязательством", "account": "demo-plus",
+    "transcript": "Менеджер: Предварительно предоставим скидку 5%.",
+    "items": [{"quote": "Предварительно предоставим скидку 5%.", "kind": "proposal", "status": "соответствует", "evidence": ["PRC-01"], "decision": "clarify"}],
+    "tasks": [{"kind": "clarification", "quote": "Предварительно предоставим скидку 5%.", "date_end": null}],
+    "email_contains": ["условия пока не подтверждены"], "email_absent": ["Согласованные условия и следующие шаги:"], "crm_contains": ["Риски и открытые вопросы", "PRC-01"], "outcome": "export"
+  },
+  {
+    "id": "E05", "scenario": "Менеджер отклоняет противоречие, срок действия неизвестен", "account": "demo-plus",
+    "transcript": "Менеджер: Предоставим скидку 25%.\nМенеджер: Пришлю протокол завтра.",
+    "items": [
+      {"quote": "Предоставим скидку 25%.", "kind": "commitment", "status": "противоречит", "evidence": ["PRC-01"], "decision": "reject"},
+      {"quote": "Пришлю протокол завтра.", "kind": "organizational", "status": null, "evidence": [], "decision": "confirm", "due": "завтра"}
+    ],
+    "tasks": [{"kind": "execution", "quote": "Пришлю протокол завтра.", "date_end": null}],
+    "email_contains": ["протокол", "завтра"], "email_absent": ["25%"], "crm_contains": ["Противоречия, не включённые в письмо", "25%", "PRC-01"], "outcome": "export"
+  },
+  {
+    "id": "E06", "scenario": "Разговор без итогов: не создавать фиктивный результат", "account": "demo-plus",
+    "transcript": "Менеджер: Добрый день.\nКлиент: Спасибо за встречу.",
+    "items": [], "tasks": [], "outcome": "no_draft"
+  },
+  {
+    "id": "E07", "scenario": "Пустая расшифровка", "account": "demo-plus",
+    "transcript": "", "outcome": "reject_input", "http": 400
+  },
+  {
+    "id": "E08", "scenario": "У пользователя нет активной подписки", "account": "demo-free",
+    "transcript": "Менеджер: Подтверждаю скидку 8%.", "outcome": "reject_input", "http": 403
+  }
+]

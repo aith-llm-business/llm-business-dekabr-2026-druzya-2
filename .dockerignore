@@ -1,0 +1,10 @@
+.env
+.env.*
+.git
+.venv
+runtime
+**/__pycache__
+*.pyc
+.idea
+.vscode
+deploy/vektor-release.zip

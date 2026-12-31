@@ -1,0 +1,12 @@
+{$VEKTOR_DOMAIN} {
+    encode gzip zstd
+    request_body {
+        max_size 3MB
+    }
+    reverse_proxy vektor:8765 {
+        transport http {
+            dial_timeout 5s
+            response_header_timeout 300s
+        }
+    }
+}

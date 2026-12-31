@@ -1,0 +1,174 @@
+[
+  {
+    "path": "src\\__init__.py",
+    "sha256": "d6ae8d6a148571d1fb961e136564c7925511cb1e9e235dfd7614ac59b42269cc"
+  },
+  {
+    "path": "src\\advanced_retriever.py",
+    "sha256": "6d757337419f9db0e644d25818771cbd2a9af900669784250ed985b97db8afa2"
+  },
+  {
+    "path": "src\\analyze_checkpoint3.py",
+    "sha256": "a17c50c1a8b2857e847b6afd3752f555166c62cc2bf37aac446b444788ab0c93"
+  },
+  {
+    "path": "src\\checkpoint3.py",
+    "sha256": "a2577bde4f0422e0d5aae097540cc39ef19c9bdda92b5897d8a0cc9b9384c510"
+  },
+  {
+    "path": "src\\compare_retrieval.py",
+    "sha256": "5fdc1cb1df379c4fc009d90b0656e92133b7be310b29937916d6c519707a5a20"
+  },
+  {
+    "path": "src\\disputa_api.py",
+    "sha256": "9fa896c72970a6df807abc42e60943d1c6d9cadfbe1ba96bc39b00f831c0ea48"
+  },
+  {
+    "path": "src\\evaluate.py",
+    "sha256": "ac088306dba50e50ec8945cb8237d33926556db7a08ab7ab18b643bf1916a701"
+  },
+  {
+    "path": "src\\export_langfuse.py",
+    "sha256": "335533d6878a0b33b380c15146d6b688ca65753ada7d34179bacf561ebec2522"
+  },
+  {
+    "path": "src\\retriever.py",
+    "sha256": "3c5c74c9736283c45bd9df273baa36cc5d7fa4d8c32b2b72abde732c57b4aab1"
+  },
+  {
+    "path": "tests\\test_advanced_retrieval.py",
+    "sha256": "067901bd25e4483a0ef4a1621f4e5735d38b1e56df93c32c183bc527be36896f"
+  },
+  {
+    "path": "tests\\test_checkpoint2.py",
+    "sha256": "773440749c159f551ae39bba4114c594b2f332759bdb8de75cb36db33f6f2ee5"
+  },
+  {
+    "path": "tests\\test_checkpoint3.py",
+    "sha256": "35c7f581b5c644928699a6fe26eae1503af366fa4e69a0ce85160aef9f3f63c2"
+  },
+  {
+    "path": "docs\\checkpoint-2.md",
+    "sha256": "8424c6fac19dcfde81cb33283d0a3785c2862218590a1470ac0bda50ede0907c"
+  },
+  {
+    "path": "docs\\checkpoint-3-results.md",
+    "sha256": "d266be7a8528a8cbec2ce83fddf926d06398c445428ba4b5d6c0fb86478d6a14"
+  },
+  {
+    "path": "docs\\checkpoint-3.md",
+    "sha256": "e1326be753695f8758cf13e2fee447755306215a76cfb32a87e8cec030370327"
+  },
+  {
+    "path": "docs\\screening-decision.md",
+    "sha256": "c7134b2e538e74ada7728f92a84633ad7c4ad1cc02b0388fe57e47f0b9289cd0"
+  },
+  {
+    "path": "results\\advanced_analysis.md",
+    "sha256": "7c3db953165e31158f9bf7bf2045f21bdba683e0ad0148dd43dc7a59272a0e3f"
+  },
+  {
+    "path": "results\\advanced_metrics.json",
+    "sha256": "accc2ba85bd9db3ac6353bbb73ab9fb804145d9104d887aca1f0daa752647829"
+  },
+  {
+    "path": "results\\advanced_observations.json",
+    "sha256": "046a78d53b3ce9c71534403f51d2516a2d12b68a86b774a2bc693354204ca3b6"
+  },
+  {
+    "path": "results\\example_context.json",
+    "sha256": "a9a1609268f94fcb2fb13807b0922e73441aaa94d4981a16ba330b0abbad6dd4"
+  },
+  {
+    "path": "results\\metrics.json",
+    "sha256": "df3db65d60baf4749fbc7e206fcb22874a3cdbdafccc5f911920dff2884bd3ad"
+  },
+  {
+    "path": "results\\cp3-final\\calls.jsonl",
+    "sha256": "893b6f6400362cc22a17d9b8551f4cfd53385da02a472e393eabb2c9c5c4e444"
+  },
+  {
+    "path": "results\\cp3-final\\economics.svg",
+    "sha256": "c74bd551cdc1aa78f83657d06448365fc4cba4e5106c440129389ed9dde4dddd"
+  },
+  {
+    "path": "results\\cp3-final\\metadata.jsonl",
+    "sha256": "d6ee626bd1929306445f9875fd6d8b843db5f685d1a47e57036a004a3c0adabb"
+  },
+  {
+    "path": "results\\cp3-final\\report.md",
+    "sha256": "bcb91273d019896b8ca1c3fef305b658b1dab50c310f82d866ee4ed8516e90a0"
+  },
+  {
+    "path": "results\\cp3-final\\runs.jsonl",
+    "sha256": "2191827f17e9d78b05782511f66e5225cc1310e42c19a527ed77bde5921915df"
+  },
+  {
+    "path": "results\\cp3-final\\summary.json",
+    "sha256": "00837ff45842c86cd15e9d9ed2d77de57cffeabbd9e7efd07d7efd1cd6626bb7"
+  },
+  {
+    "path": "results\\cp3-screen\\calls.jsonl",
+    "sha256": "d97955e3685f3c565d4131929012553d4b1de6e05fe56fa789795f221d3984fd"
+  },
+  {
+    "path": "results\\cp3-screen\\metadata.jsonl",
+    "sha256": "e8c9da97355a36f816130316aa782222289f059a83c335ac30f33088d01a2422"
+  },
+  {
+    "path": "results\\cp3-screen\\runs.jsonl",
+    "sha256": "929a727842d6b0896268d63aef4a3a321f6a552dcf987df344514cd75c57109b"
+  },
+  {
+    "path": "results\\cp3-screen\\summary.json",
+    "sha256": "18fa5207e5ca038db2d33d01f429d93583e825b919aecc9ea08b7d748a255204"
+  },
+  {
+    "path": "data\\checkpoint3_config.json",
+    "sha256": "7c51db224909745a19b89dbc241579168b63316578bc9bf8c3dbbe47ce6c286b"
+  },
+  {
+    "path": "data\\checkpoint3_server.json",
+    "sha256": "9782063ebd7f21d6eb978541b39b16935b402ea154559318e1b2e550de66b9a5"
+  },
+  {
+    "path": "data\\holdout_cases.json",
+    "sha256": "8196d81d9cb6fdc85d08bb0a8cd2a238ad0d1bbdb4d11b69c12c2b13b3c58100"
+  },
+  {
+    "path": "data\\test_cases.json",
+    "sha256": "17494c345f5abb20c7947df0b1187a3fc52823233c5265439e370b831d58d0de"
+  },
+  {
+    "path": "data\\knowledge_base\\01_pricing.md",
+    "sha256": "1144fc13d2e4b20c0ded57d0e8d69531b39060f1d9913ea7728d0d4f4a68ac29"
+  },
+  {
+    "path": "data\\knowledge_base\\02_payment.md",
+    "sha256": "6ed5f3001f8ce668b460d978c96b3531e5c58dce1af45019476d4e9754cdce34"
+  },
+  {
+    "path": "data\\knowledge_base\\03_pilot.md",
+    "sha256": "63b0474abcfe567d3c6c913852c58a26838a39c526c78917a944074ebcc44b64"
+  },
+  {
+    "path": "data\\knowledge_base\\04_deployment.md",
+    "sha256": "c6c0f8a0f5d6f3e197c45225caf6a227af1e4dd0c424f4b30e5576d9712ac73c"
+  },
+  {
+    "path": "data\\knowledge_base\\05_support.md",
+    "sha256": "b88b691879ff330c19ea171350291c1eec46199492791d30b550f3d93095a61b"
+  },
+  {
+    "path": "data\\knowledge_base\\06_security.md",
+    "sha256": "880dd3218b36daab96750761f7b51309821e4052813b7db3bcfb80cd683dd403"
+  },
+  {
+    "path": "data\\knowledge_base\\07_commercial.md",
+    "sha256": "243194adedc432346dd8b253aa78ed49c082f4f0e998026f21a8fa1cd5d2e6f0"
+  },
+  {
+    "path": "data\\knowledge_base\\08_changes.md",
+    "sha256": "63d2044ddc277cec5bc66981a1e3e06c27d340f9fd5858e4738a60b2e7f1f639"
+  }
+]

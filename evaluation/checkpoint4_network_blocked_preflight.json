@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-12-31T19:47:27.683007+00:00",
+  "analysis_mode": "live",
+  "transport": "http",
+  "status": "blocked_before_run",
+  "network_preflight": {
+    "host": "disputa.ru",
+    "purpose": "unauthenticated HTTPS reachability",
+    "stage": "dns",
+    "reachable": false,
+    "error_type": "gaierror",
+    "errno": 11001,
+    "elapsed_s": 0.009
+  },
+  "paid_calls": 0,
+  "gold_sha256": "d4c057d509af6612a9c2e8347e261513168e80549ba72f2b5c35396a30d8f9cd",
+  "planned": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08"
+  ],
+  "runs": [],
+  "task_success_rate": null
+}

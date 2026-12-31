@@ -1,0 +1,36 @@
+{
+  "scope": "Одна синтетическая встреча, одна скидка 8%; это smoke test, не оценка качества",
+  "created_at": "2026-12-25T16:12:29.671913+00:00",
+  "configured": true,
+  "complete": true,
+  "items": [
+    {
+      "kind": "commitment",
+      "status": "недостаточно данных",
+      "confirmable": false,
+      "verification": "partial_quote"
+    }
+  ],
+  "duration_ms": 6414.59,
+  "calls": 1,
+  "cost_usd": 4.368e-05,
+  "reserved_usd": 0.018176,
+  "warnings": [],
+  "trace": [
+    {
+      "stage": "extract",
+      "status": "ok",
+      "item_id": null,
+      "duration_ms": 6414.34,
+      "note": "LLM и валидация"
+    },
+    {
+      "stage": "source_guard",
+      "status": "ok",
+      "item_id": "M01",
+      "duration_ms": 0.23,
+      "note": "Неполная цитата"
+    }
+  ],
+  "passed": false
+}

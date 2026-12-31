@@ -1,0 +1,57 @@
+# Standalone local EspoCRM, not public. Use a separate .env.crm.
+services:
+  espocrm-db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${CRM_DB_ROOT_PASSWORD:?Set CRM_DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: espocrm
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: ${CRM_DB_PASSWORD:?Set CRM_DB_PASSWORD}
+    volumes:
+      - crm_db:/var/lib/mysql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  espocrm:
+    image: espocrm:10.1.10
+    environment:
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: ${CRM_DB_PASSWORD:?Set CRM_DB_PASSWORD}
+      ESPOCRM_ADMIN_USERNAME: admin
+      ESPOCRM_ADMIN_PASSWORD: ${CRM_ADMIN_PASSWORD:?Set CRM_ADMIN_PASSWORD}
+      ESPOCRM_SITE_URL: http://localhost:8081
+      ESPOCRM_LANGUAGE: ru_RU
+    volumes:
+      - crm_data:/var/www/html/data
+      - crm_custom:/var/www/html/custom
+      - crm_client:/var/www/html/client/custom
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      espocrm-db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bin/command", "app-check"]
+      start_period: 30s
+      interval: 30s
+      timeout: 15s
+      retries: 6
+  espocrm-daemon:
+    image: espocrm:10.1.10
+    volumes_from:
+      - espocrm
+    entrypoint: docker-daemon.sh
+    depends_on:
+      espocrm:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  crm_db:
+  crm_data:
+  crm_custom:
+  crm_client:

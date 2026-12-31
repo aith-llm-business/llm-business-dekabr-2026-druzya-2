@@ -1,0 +1,35 @@
+{
+  "id": "CLOUD01",
+  "date_msk": "2026-12-31",
+  "scope": "Manual browser end-to-end smoke on deployed VPS, including readback of the real educational EspoCRM objects. Separate from E01–E08 benchmark.",
+  "public_domain": "https://9949715-ec95864.twc1.net/",
+  "health": {"path": "/health", "response": {"status": "ok"}, "observed_in_browser": true},
+  "browser_origin_for_authenticated_workflow": "https://201.34.129.163/",
+  "account": "vektor-manager",
+  "transcript": "Менеджер: Подтверждаю скидку 8%.\nМенеджер: Предоставим скидку 15%.\nМенеджер: Направлю контрольное коммерческое предложение CP4 до 15 января 2027 года.",
+  "expected": {
+    "items": [{"quote": "Подтверждаю скидку 8%.", "status": "соответствует", "rule": "PRC-01", "decision": "confirm"}, {"quote": "Предоставим скидку 15%.", "status": "требует согласования", "rule": "PRC-01", "decision": "clarify"}, {"quote": "Направлю контрольное коммерческое предложение CP4 до 15 января 2027 года.", "kind": "organizational", "decision": "confirm"}],
+    "email": "8% confirmed; 15% not agreed; action with deadline 15.01.2027",
+    "crm": "One Note in a permitted educational opportunity and two related tasks. No task for the already-confirmed discount itself. One responsible manager, no invented calendar date for approval, exact calendar date for execution."
+  },
+  "observed": {
+    "initial_attempt": {"outcome": "session expired; redirected to login", "action": "Logged in again and retried; no new CRM record from the expired session observed."},
+    "analysis_mode": "LLM + RAG",
+    "analysis_duration_s": 9.85,
+    "items": [{"id": "M01", "status": "соответствует", "decision": "confirmed", "rule_in_protocol": "PRC-01"}, {"id": "M02", "status": "требует согласования", "decision": "clarification", "rule": "PRC-01", "reason": "Скидка 15% требует письменного согласования коммерческого директора."}, {"id": "M03", "kind": "organizational", "decision": "confirmed", "due": "до 15 января 2027"}],
+    "email": {"template_first": true, "second_generation_mode": "LLM · защищённая компоновка", "confirmed": ["Подтверждаем скидку 8%.", "Направлю контрольное коммерческое предложение CP4 до 15 января 2027 года."], "clarification": "Скидка 15% пока не согласована. Уточним возможность её предоставления.", "sent_to_client": false},
+    "crm": {
+      "opportunity": "ООО «Горизонт» — пилотный проект (учебная)",
+      "operation_id": "4d095405056794a97367c1fe70acf901",
+      "note": {"id": "ab5deff8d871d501d", "url": "https://vektor-ai.espocloud.eu/#Note/view/ab5deff8d871d501d", "readback": "Confirmed discount 8%, CP4 action, risk 15% requiring approval and operation marker, all visible on external CRM Note."},
+      "tasks": [
+        {"id": "522213e6d496b6421", "url": "https://vektor-ai.espocloud.eu/#Task/view/522213e6d496b6421", "title": "Получить согласование: Предоставим скидку 15%", "kind": "approval", "state": "Not Started", "priority": "High", "assigned": "Менеджер Вектор", "due": null, "rule": "PRC-01", "readback_verified": true},
+        {"id": "188bb884d83b21f22", "url": "https://vektor-ai.espocloud.eu/#Task/view/188bb884d83b21f22", "title": "Направить контрольное коммерческое предложение CP4 до 15 января 2027 года", "kind": "execution", "state": "Not Started", "priority": "Normal", "assigned": "Менеджер Вектор", "due": "2027-01-15", "readback_verified": true}
+      ],
+      "ui_receipt": "Протокол сохранён в Stream. Задачи: 2 из 2 созданы.",
+      "export_button_disabled_after_success": true
+    }
+  },
+  "passed": true,
+  "limitations": "No bank of independent live scenarios on VPS was rerun automatically because shell DNS/network access was unavailable. No new external records beyond the single successful package were created by this smoke. Duplicate POST was not sent to real CRM; disabled UI was observed and API idempotency separately tested locally. Public domain login screen and health were verified, authenticated E2E used direct HTTPS VPS IP; authenticated domain-origin workflow was not repeated. The browser UI did not expose model call costs; actual smoke expense was not measured here."
+}
