@@ -1,0 +1,2666 @@
+{
+  "created_at_utc": "2026-12-31T18:45:08.909538+00:00",
+  "analysis_mode": "live",
+  "crm_mode": "demo",
+  "email_mode": "llm",
+  "gold_sha256": "d4c057d509af6612a9c2e8347e261513168e80549ba72f2b5c35396a30d8f9cd",
+  "planned": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08"
+  ],
+  "runs": [
+    {
+      "id": "E01",
+      "scenario": "Обычная продажа: факт и действие",
+      "checks": [
+        {
+          "name": "Исходное состояние: история CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Исходное состояние: нет встреч",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Анализ завершён",
+          "passed": false,
+          "expected": true,
+          "actual": false
+        },
+        {
+          "name": "Точный состав пунктов",
+          "passed": true,
+          "expected": [
+            "Направлю коммерческое предложение и описание тарифа до 29 декабря 2026.",
+            "Подтверждаю скидку 8%."
+          ],
+          "actual": [
+            "Направлю коммерческое предложение и описание тарифа до 29 декабря 2026.",
+            "Подтверждаю скидку 8%."
+          ]
+        },
+        {
+          "name": "Подтверждаю скидку 8%. — тип/статус",
+          "passed": false,
+          "expected": [
+            "commitment",
+            "соответствует"
+          ],
+          "actual": [
+            "commitment",
+            null
+          ]
+        },
+        {
+          "name": "Подтверждаю скидку 8%. — документальные основания",
+          "passed": false,
+          "expected": [
+            "PRC-01"
+          ],
+          "actual": []
+        },
+        {
+          "name": "Направлю коммерческое предложение и описание тарифа до 29 декабря 2026. — тип/статус",
+          "passed": true,
+          "expected": [
+            "organizational",
+            null
+          ],
+          "actual": [
+            "organizational",
+            null
+          ]
+        },
+        {
+          "name": "Направлю коммерческое предложение и описание тарифа до 29 декабря 2026. — документальные основания",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Направлю коммерческое предложение и описание тарифа до 29 декабря 2026. — срок",
+          "passed": true,
+          "expected": "до 29 декабря 2026",
+          "actual": "до 29 декабря 2026"
+        },
+        {
+          "name": "Цитаты из исходного текста и документов",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Черновики сформированы",
+          "passed": false,
+          "expected": 200,
+          "actual": 400
+        },
+        {
+          "name": "Сценарий завершён без ошибки",
+          "passed": false,
+          "expected": null,
+          "actual": null
+        }
+      ],
+      "responses": [
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/analyze",
+          "http": 200,
+          "body": {
+            "run_id": "e44ea3e95c3b06aaac35d451347fda5c",
+            "created_at": "2026-12-31T18:45:11.834443+00:00",
+            "mode": "live",
+            "complete": false,
+            "extraction_complete": false,
+            "failed_item_ids": [],
+            "degraded_item_ids": [],
+            "retrieval_fallback_item_ids": [],
+            "text_length": 114,
+            "utterance_count": 2,
+            "items": [
+              {
+                "id": "M01",
+                "utterance_id": "U001",
+                "line": 1,
+                "speaker": "Менеджер",
+                "quote": "Подтверждаю скидку 8%.",
+                "kind": "commitment",
+                "owner": null,
+                "due": null,
+                "processing_state": "extraction_incomplete",
+                "retrieval": {
+                  "selected": [],
+                  "candidates": [],
+                  "timings_ms": {},
+                  "method": null
+                },
+                "status": null,
+                "explanation": "Автоматическая проверка этого условия не завершена.",
+                "next_step": "Условие не считается подтверждённым.",
+                "evidence": [],
+                "verification": "check_error",
+                "confirmable": false,
+                "task_options": []
+              },
+              {
+                "id": "M02",
+                "utterance_id": "U002",
+                "line": 2,
+                "speaker": "Менеджер",
+                "quote": "Направлю коммерческое предложение и описание тарифа до 29 декабря 2026.",
+                "kind": "organizational",
+                "owner": "Менеджер",
+                "due": "до 29 декабря 2026",
+                "processing_state": "extraction_incomplete",
+                "retrieval": {
+                  "selected": [],
+                  "candidates": [],
+                  "timings_ms": {},
+                  "method": null
+                },
+                "status": null,
+                "explanation": "Организационная задача, не требующая нормативной проверки.",
+                "next_step": "Проверить формулировку, ответственного и срок.",
+                "evidence": [],
+                "verification": "not_applicable",
+                "confirmable": false,
+                "task_options": [
+                  {
+                    "kind": "execution",
+                    "title": "Направить коммерческое предложение и описание тарифа до 29 декабря 2026",
+                    "states": [
+                      "confirm",
+                      "override"
+                    ],
+                    "action": "Исполнить подтверждённое обязательство."
+                  },
+                  {
+                    "kind": "clarification",
+                    "title": "Уточнить обязательство: Направлю коммерческое предложение и описание тарифа до 29 декабря 2026",
+                    "states": [
+                      "clarify"
+                    ],
+                    "action": "Уточнить содержание обязательства перед исполнением."
+                  }
+                ]
+              }
+            ],
+            "warnings": [
+              "Живое извлечение не завершено: Внешний этап завершился ошибкой: connection_or_response_error Показаны локальные кандидаты; перед черновиком требуется ручное решение."
+            ],
+            "duration_ms": 2032.66,
+            "trace": [
+              {
+                "stage": "extract",
+                "status": "error",
+                "item_id": null,
+                "duration_ms": 2030.6,
+                "note": "Внешний этап завершился ошибкой: connection_or_response_error"
+              },
+              {
+                "stage": "skipped",
+                "status": "skipped",
+                "item_id": "M01",
+                "duration_ms": 0.33,
+                "note": "Внешний этап недоступен"
+              },
+              {
+                "stage": "organizational",
+                "status": "ok",
+                "item_id": "M02",
+                "duration_ms": 0.12,
+                "note": null
+              }
+            ],
+            "usage": {
+              "model": "google/gemma-4-26b-a4b-it",
+              "embedding_model": "text-embedding-3-small",
+              "rerank_model": "claude-haiku-5-5",
+              "calls": [
+                {
+                  "run_id": "e44ea3e95c3b06aaac35d451347fda5c",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 1,
+                  "attempt": 1,
+                  "wait_before_call_s": 2e-06,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.014048,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.030974
+                },
+                {
+                  "run_id": "e44ea3e95c3b06aaac35d451347fda5c",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 2,
+                  "attempt": 2,
+                  "wait_before_call_s": 1.981473,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.014048,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.017295
+                }
+              ],
+              "call_count": 2,
+              "known_cost_usd": 0,
+              "cost_usd": null,
+              "missing_cost_calls": 2,
+              "reported_cost_calls": 0,
+              "estimated_cost_calls": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "reserved_usd": 0.028096,
+              "run_limit_usd": 0.5,
+              "process_reserved_usd": 0.028096,
+              "process_limit_usd": 0.5,
+              "price_as_of": "2026-12-23",
+              "index_source": null
+            },
+            "rules_enabled": true,
+            "runtime_strategy": "optimized",
+            "draft_llm_allowed": true,
+            "journal_saved": true,
+            "meeting_manager": "demo-plus",
+            "version": 1
+          }
+        },
+        {
+          "path": "/api/drafts",
+          "http": 400,
+          "body": {
+            "error": "Для спорного или непроверенного пункта выберите ручное подтверждение и укажите основание."
+          }
+        }
+      ],
+      "error": "RuntimeError: draft HTTP 400",
+      "passed": false,
+      "elapsed_s": 2.953
+    },
+    {
+      "id": "E02",
+      "scenario": "Согласование скидки и корректировка пилота",
+      "checks": [
+        {
+          "name": "Исходное состояние: история CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Исходное состояние: нет встреч",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Анализ завершён",
+          "passed": false,
+          "expected": true,
+          "actual": false
+        },
+        {
+          "name": "Точный состав пунктов",
+          "passed": true,
+          "expected": [
+            "Предоставим бесплатный пилот на 40 календарных дней.",
+            "Предоставим скидку 15%."
+          ],
+          "actual": [
+            "Предоставим бесплатный пилот на 40 календарных дней.",
+            "Предоставим скидку 15%."
+          ]
+        },
+        {
+          "name": "Предоставим скидку 15%. — тип/статус",
+          "passed": false,
+          "expected": [
+            "commitment",
+            "требует согласования"
+          ],
+          "actual": [
+            "commitment",
+            null
+          ]
+        },
+        {
+          "name": "Предоставим скидку 15%. — документальные основания",
+          "passed": false,
+          "expected": [
+            "PRC-01"
+          ],
+          "actual": []
+        },
+        {
+          "name": "Предоставим скидку 15%. — обычное подтверждение запрещено",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Предоставим бесплатный пилот на 40 календарных дней. — тип/статус",
+          "passed": false,
+          "expected": [
+            "commitment",
+            "противоречит"
+          ],
+          "actual": [
+            "commitment",
+            null
+          ]
+        },
+        {
+          "name": "Предоставим бесплатный пилот на 40 календарных дней. — документальные основания",
+          "passed": false,
+          "expected": [
+            "PIL-01"
+          ],
+          "actual": []
+        },
+        {
+          "name": "Предоставим бесплатный пилот на 40 календарных дней. — обычное подтверждение запрещено",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Цитаты из исходного текста и документов",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Черновики сформированы",
+          "passed": false,
+          "expected": 200,
+          "actual": 400
+        },
+        {
+          "name": "Сценарий завершён без ошибки",
+          "passed": false,
+          "expected": null,
+          "actual": null
+        }
+      ],
+      "responses": [
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/analyze",
+          "http": 200,
+          "body": {
+            "run_id": "5bca6011410b4b3d036f8f94d5bc3ed0",
+            "created_at": "2026-12-31T18:45:15.840543+00:00",
+            "mode": "live",
+            "complete": false,
+            "extraction_complete": false,
+            "failed_item_ids": [],
+            "degraded_item_ids": [],
+            "retrieval_fallback_item_ids": [],
+            "text_length": 96,
+            "utterance_count": 2,
+            "items": [
+              {
+                "id": "M01",
+                "utterance_id": "U001",
+                "line": 1,
+                "speaker": "Менеджер",
+                "quote": "Предоставим скидку 15%.",
+                "kind": "commitment",
+                "owner": null,
+                "due": null,
+                "processing_state": "extraction_incomplete",
+                "retrieval": {
+                  "selected": [],
+                  "candidates": [],
+                  "timings_ms": {},
+                  "method": null
+                },
+                "status": null,
+                "explanation": "Автоматическая проверка этого условия не завершена.",
+                "next_step": "Условие не считается подтверждённым.",
+                "evidence": [],
+                "verification": "check_error",
+                "confirmable": false,
+                "task_options": []
+              },
+              {
+                "id": "M02",
+                "utterance_id": "U002",
+                "line": 2,
+                "speaker": "Менеджер",
+                "quote": "Предоставим бесплатный пилот на 40 календарных дней.",
+                "kind": "commitment",
+                "owner": null,
+                "due": null,
+                "processing_state": "extraction_incomplete",
+                "retrieval": {
+                  "selected": [],
+                  "candidates": [],
+                  "timings_ms": {},
+                  "method": null
+                },
+                "status": null,
+                "explanation": "Автоматическая проверка этого условия не завершена.",
+                "next_step": "Условие не считается подтверждённым.",
+                "evidence": [],
+                "verification": "check_error",
+                "confirmable": false,
+                "task_options": []
+              }
+            ],
+            "warnings": [
+              "Живое извлечение не завершено: Внешний этап завершился ошибкой: connection_or_response_error Показаны локальные кандидаты; перед черновиком требуется ручное решение."
+            ],
+            "duration_ms": 3086.67,
+            "trace": [
+              {
+                "stage": "extract",
+                "status": "error",
+                "item_id": null,
+                "duration_ms": 3086.33,
+                "note": "Внешний этап завершился ошибкой: connection_or_response_error"
+              },
+              {
+                "stage": "skipped",
+                "status": "skipped",
+                "item_id": "M01",
+                "duration_ms": 0.04,
+                "note": "Внешний этап недоступен"
+              },
+              {
+                "stage": "skipped",
+                "status": "skipped",
+                "item_id": "M02",
+                "duration_ms": 0.05,
+                "note": "Внешний этап недоступен"
+              }
+            ],
+            "usage": {
+              "model": "google/gemma-4-26b-a4b-it",
+              "embedding_model": "text-embedding-3-small",
+              "rerank_model": "claude-haiku-5-5",
+              "calls": [
+                {
+                  "run_id": "5bca6011410b4b3d036f8f94d5bc3ed0",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 1,
+                  "attempt": 1,
+                  "wait_before_call_s": 1.062791,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.014018,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.019267
+                },
+                {
+                  "run_id": "5bca6011410b4b3d036f8f94d5bc3ed0",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 2,
+                  "attempt": 2,
+                  "wait_before_call_s": 1.983986,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.014018,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.019738
+                }
+              ],
+              "call_count": 2,
+              "known_cost_usd": 0,
+              "cost_usd": null,
+              "missing_cost_calls": 2,
+              "reported_cost_calls": 0,
+              "estimated_cost_calls": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "reserved_usd": 0.028036,
+              "run_limit_usd": 0.5,
+              "process_reserved_usd": 0.056132,
+              "process_limit_usd": 0.5,
+              "price_as_of": "2026-12-23",
+              "index_source": null
+            },
+            "rules_enabled": true,
+            "runtime_strategy": "optimized",
+            "draft_llm_allowed": true,
+            "journal_saved": true,
+            "meeting_manager": "demo-plus",
+            "version": 1
+          }
+        },
+        {
+          "path": "/api/drafts",
+          "http": 400,
+          "body": {
+            "error": "Корректировка в письме предназначена для выявленного противоречия."
+          }
+        }
+      ],
+      "error": "RuntimeError: draft HTTP 400",
+      "passed": false,
+      "elapsed_s": 4.007
+    },
+    {
+      "id": "E03",
+      "scenario": "Регламент не содержит ответа",
+      "checks": [
+        {
+          "name": "Исходное состояние: история CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Исходное состояние: нет встреч",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Анализ завершён",
+          "passed": false,
+          "expected": true,
+          "actual": false
+        },
+        {
+          "name": "Точный состав пунктов",
+          "passed": true,
+          "expected": [
+            "Сколько стоит лицензия в конкретном регионе?"
+          ],
+          "actual": [
+            "Сколько стоит лицензия в конкретном регионе?"
+          ]
+        },
+        {
+          "name": "Сколько стоит лицензия в конкретном регионе? — тип/статус",
+          "passed": false,
+          "expected": [
+            "question",
+            "недостаточно данных"
+          ],
+          "actual": [
+            "question",
+            null
+          ]
+        },
+        {
+          "name": "Сколько стоит лицензия в конкретном регионе? — документальные основания",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Сколько стоит лицензия в конкретном регионе? — обычное подтверждение запрещено",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Цитаты из исходного текста и документов",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Черновики сформированы",
+          "passed": true,
+          "expected": 200,
+          "actual": 200
+        },
+        {
+          "name": "Решения в черновиках: confirm",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Решения в черновиках: clarify",
+          "passed": true,
+          "expected": [
+            "Сколько стоит лицензия в конкретном регионе?"
+          ],
+          "actual": [
+            "Сколько стоит лицензия в конкретном регионе?"
+          ]
+        },
+        {
+          "name": "Решения в черновиках: revise",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Решения в черновиках: reject",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Письмо содержит: условия пока не подтверждены",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Письмо содержит: регион",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Письмо не содержит: Согласованные условия и следующие шаги:",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Протокол содержит: недостаточно данных",
+          "passed": false,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Протокол содержит: Риски и открытые вопросы",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Состав задач/источник/срок",
+          "passed": true,
+          "expected": [
+            [
+              "clarification",
+              "Сколько стоит лицензия в конкретном регионе?",
+              ""
+            ]
+          ],
+          "actual": [
+            [
+              "clarification",
+              "Сколько стоит лицензия в конкретном регионе?",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "До подтверждения CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Отправка без подтверждения запрещена",
+          "passed": true,
+          "expected": 400,
+          "actual": 400
+        },
+        {
+          "name": "Протокол сохранён",
+          "passed": true,
+          "expected": "saved / demo-alpha",
+          "actual": [
+            "saved",
+            "demo-alpha"
+          ]
+        },
+        {
+          "name": "Все ожидаемые задачи сохранены",
+          "passed": true,
+          "expected": [
+            [
+              "clarification",
+              "Сколько стоит лицензия в конкретном регионе?",
+              ""
+            ]
+          ],
+          "actual": [
+            [
+              "clarification",
+              "Сколько стоит лицензия в конкретном регионе?",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Повтор идемпотентен",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "После перезапуска ровно одна операция",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Сохранённый протокол соответствует предпросмотру и ID операции",
+          "passed": true,
+          "expected": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Сколько стоит лицензия в конкретном регионе?\n  Участник встречи: Клиент\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция 1d04c733276ba21a6d4e48e907aa4908",
+          "actual": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Сколько стоит лицензия в конкретном регионе?\n  Участник встречи: Клиент\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция 1d04c733276ba21a6d4e48e907aa4908"
+        }
+      ],
+      "responses": [
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/analyze",
+          "http": 200,
+          "body": {
+            "run_id": "887b943bfaef4b9d29a892eba652b5f5",
+            "created_at": "2026-12-31T18:45:19.859628+00:00",
+            "mode": "live",
+            "complete": false,
+            "extraction_complete": false,
+            "failed_item_ids": [],
+            "degraded_item_ids": [],
+            "retrieval_fallback_item_ids": [],
+            "text_length": 52,
+            "utterance_count": 1,
+            "items": [
+              {
+                "id": "M01",
+                "utterance_id": "U001",
+                "line": 1,
+                "speaker": "Клиент",
+                "quote": "Сколько стоит лицензия в конкретном регионе?",
+                "kind": "question",
+                "owner": null,
+                "due": null,
+                "processing_state": "extraction_incomplete",
+                "retrieval": {
+                  "selected": [],
+                  "candidates": [],
+                  "timings_ms": {},
+                  "method": null
+                },
+                "status": null,
+                "explanation": "Автоматическая проверка этого условия не завершена.",
+                "next_step": "Условие не считается подтверждённым.",
+                "evidence": [],
+                "verification": "check_error",
+                "confirmable": false,
+                "task_options": [
+                  {
+                    "kind": "clarification",
+                    "title": "Уточнить: Сколько стоит лицензия в конкретном регионе?",
+                    "states": [
+                      "clarify"
+                    ],
+                    "action": "Уточнить открытый вопрос; не считать исходное условие подтверждённым."
+                  }
+                ]
+              }
+            ],
+            "warnings": [
+              "Живое извлечение не завершено: Внешний этап завершился ошибкой: connection_or_response_error Показаны локальные кандидаты; перед черновиком требуется ручное решение."
+            ],
+            "duration_ms": 2998.95,
+            "trace": [
+              {
+                "stage": "extract",
+                "status": "error",
+                "item_id": null,
+                "duration_ms": 2998.24,
+                "note": "Внешний этап завершился ошибкой: connection_or_response_error"
+              },
+              {
+                "stage": "skipped",
+                "status": "skipped",
+                "item_id": "M01",
+                "duration_ms": 0.51,
+                "note": "Внешний этап недоступен"
+              }
+            ],
+            "usage": {
+              "model": "google/gemma-4-26b-a4b-it",
+              "embedding_model": "text-embedding-3-small",
+              "rerank_model": "claude-haiku-5-5",
+              "calls": [
+                {
+                  "run_id": "887b943bfaef4b9d29a892eba652b5f5",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 1,
+                  "attempt": 1,
+                  "wait_before_call_s": 0.968318,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.013862,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.022946
+                },
+                {
+                  "run_id": "887b943bfaef4b9d29a892eba652b5f5",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 2,
+                  "attempt": 2,
+                  "wait_before_call_s": 1.98509,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.013862,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.021331
+                }
+              ],
+              "call_count": 2,
+              "known_cost_usd": 0,
+              "cost_usd": null,
+              "missing_cost_calls": 2,
+              "reported_cost_calls": 0,
+              "estimated_cost_calls": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "reserved_usd": 0.027724,
+              "run_limit_usd": 0.5,
+              "process_reserved_usd": 0.083856,
+              "process_limit_usd": 0.5,
+              "price_as_of": "2026-12-23",
+              "index_source": null
+            },
+            "rules_enabled": true,
+            "runtime_strategy": "optimized",
+            "draft_llm_allowed": true,
+            "journal_saved": true,
+            "meeting_manager": "demo-plus",
+            "version": 1
+          }
+        },
+        {
+          "path": "/api/drafts",
+          "http": 200,
+          "body": {
+            "accepted_ids": [],
+            "excluded_ids": [],
+            "rejected_ids": [],
+            "pending_ids": [],
+            "clarification_ids": [
+              "M01"
+            ],
+            "correction_ids": [],
+            "override_ids": [],
+            "omitted_conflict_ids": [],
+            "notice": "Локальные черновики. Не отправлено клиенту и не записано в CRM.",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Сколько стоит лицензия в конкретном регионе?",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Сколько стоит лицензия в конкретном регионе?»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": []
+              }
+            ],
+            "crm": "ИТОГИ ВСТРЕЧИ — черновик для CRM\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Сколько стоит лицензия в конкретном регионе?\n  Участник встречи: Клиент\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1",
+            "email": "Тема: По итогам нашей встречи\n\nЗдравствуйте!\n\nСпасибо за встречу! Подведу итоги нашего обсуждения.\n\nВопросы на уточнении (условия пока не подтверждены):\n\n• Остаётся уточнить (Клиент): «Сколько стоит лицензия в конкретном регионе?»\n\nЕсли что-то нужно уточнить или скорректировать, пожалуйста, дайте знать.\n\nС уважением,\n[Имя менеджера]",
+            "email_generation": {
+              "requested": "llm",
+              "mode": "fallback",
+              "reason": "Внешний этап завершился ошибкой: connection_or_response_error",
+              "usage": {
+                "model": "google/gemma-4-26b-a4b-it",
+                "embedding_model": "text-embedding-3-small",
+                "rerank_model": "claude-haiku-5-5",
+                "calls": [
+                  {
+                    "run_id": "87142d3ef94ac3545758e47a6777fae5",
+                    "case_id": "meeting",
+                    "generator": "google/gemma-4-26b-a4b-it",
+                    "stage": "email_composition",
+                    "call_number": 1,
+                    "attempt": 1,
+                    "wait_before_call_s": 1.949894,
+                    "requested_model": "google/gemma-4-26b-a4b-it",
+                    "model_returned": null,
+                    "provider_returned": null,
+                    "max_tokens": 1200,
+                    "budget_reservation_usd": 0.008205,
+                    "input_tokens": null,
+                    "output_tokens": null,
+                    "cached_input_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "cache_breakdown_present": false,
+                    "reasoning_tokens": null,
+                    "reported_cost_usd": null,
+                    "list_price_cost_usd": null,
+                    "cost_usd": null,
+                    "cost_source": "missing",
+                    "status": "connection_or_response_error",
+                    "duration_s": 0.021661
+                  },
+                  {
+                    "run_id": "87142d3ef94ac3545758e47a6777fae5",
+                    "case_id": "meeting",
+                    "generator": "google/gemma-4-26b-a4b-it",
+                    "stage": "email_composition",
+                    "call_number": 2,
+                    "attempt": 2,
+                    "wait_before_call_s": 1.993142,
+                    "requested_model": "google/gemma-4-26b-a4b-it",
+                    "model_returned": null,
+                    "provider_returned": null,
+                    "max_tokens": 1200,
+                    "budget_reservation_usd": 0.008205,
+                    "input_tokens": null,
+                    "output_tokens": null,
+                    "cached_input_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "cache_breakdown_present": false,
+                    "reasoning_tokens": null,
+                    "reported_cost_usd": null,
+                    "list_price_cost_usd": null,
+                    "cost_usd": null,
+                    "cost_source": "missing",
+                    "status": "connection_or_response_error",
+                    "duration_s": 0.017436
+                  }
+                ],
+                "call_count": 2,
+                "known_cost_usd": 0,
+                "cost_usd": null,
+                "missing_cost_calls": 2,
+                "reported_cost_calls": 0,
+                "estimated_cost_calls": 0,
+                "input_tokens": null,
+                "output_tokens": null,
+                "reserved_usd": 0.01641,
+                "run_limit_usd": 0.5,
+                "process_reserved_usd": 0.100266,
+                "process_limit_usd": 0.5,
+                "price_as_of": "2026-12-23",
+                "index_source": null
+              },
+              "duration_ms": 3983.48
+            },
+            "journal_saved": true,
+            "version": 2,
+            "crm_content": {
+              "protocol": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Сколько стоит лицензия в конкретном регионе?\n  Участник встречи: Клиент\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1",
+              "supplement": ""
+            }
+          }
+        },
+        {
+          "path": "/api/crm/preview",
+          "http": 200,
+          "body": {
+            "deal": {
+              "id": "demo-alpha",
+              "name": "ООО «Альфа» — внедрение платформы"
+            },
+            "text": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Сколько стоит лицензия в конкретном регионе?\n  Участник встречи: Клиент\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Сколько стоит лицензия в конкретном регионе?",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Сколько стоит лицензия в конкретном регионе?»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": [],
+                "assigned_user_id": null,
+                "team_id": null
+              }
+            ],
+            "fingerprint": "f67a04e561108588cbb0ae5d9ec0c6903f1edd16dc3894665b7dbca50b3d614e",
+            "mode": "demo",
+            "existing": null,
+            "task_blocker": null
+          }
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/crm/send",
+          "http": 400,
+          "body": {
+            "error": "Подтвердите запись после просмотра."
+          }
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/crm/send",
+          "http": 200,
+          "body": {
+            "id": "1d04c733276ba21a6d4e48e907aa4908",
+            "mode": "demo",
+            "deal_id": "demo-alpha",
+            "deal_name": "ООО «Альфа» — внедрение платформы",
+            "version": 2,
+            "at": 1798742723,
+            "status": "saved",
+            "external_id": "1d04c733276ba21a6d4e48e907aa4908",
+            "demo_text": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Сколько стоит лицензия в конкретном регионе?\n  Участник встречи: Клиент\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция 1d04c733276ba21a6d4e48e907aa4908",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Сколько стоит лицензия в конкретном регионе?",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Сколько стоит лицензия в конкретном регионе?»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": [],
+                "assigned_user_id": null,
+                "team_id": null,
+                "status": "saved",
+                "external_id": "1d04c733276ba21a6d4e48e907aa4908-M01-clarification",
+                "http_status": null,
+                "retry_count": 0
+              }
+            ]
+          }
+        },
+        {
+          "path": "/api/crm/send",
+          "http": 200,
+          "body": {
+            "id": "1d04c733276ba21a6d4e48e907aa4908",
+            "mode": "demo",
+            "deal_id": "demo-alpha",
+            "deal_name": "ООО «Альфа» — внедрение платформы",
+            "version": 2,
+            "at": 1798742723,
+            "status": "saved",
+            "external_id": "1d04c733276ba21a6d4e48e907aa4908",
+            "demo_text": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Сколько стоит лицензия в конкретном регионе?\n  Участник встречи: Клиент\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция 1d04c733276ba21a6d4e48e907aa4908",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Сколько стоит лицензия в конкретном регионе?",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Сколько стоит лицензия в конкретном регионе?»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": [],
+                "assigned_user_id": null,
+                "team_id": null,
+                "status": "saved",
+                "external_id": "1d04c733276ba21a6d4e48e907aa4908-M01-clarification",
+                "http_status": null,
+                "retry_count": 0
+              }
+            ]
+          }
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": [
+            {
+              "id": "1d04c733276ba21a6d4e48e907aa4908",
+              "mode": "demo",
+              "deal_id": "demo-alpha",
+              "deal_name": "ООО «Альфа» — внедрение платформы",
+              "version": 2,
+              "at": 1798742723,
+              "status": "saved",
+              "external_id": "1d04c733276ba21a6d4e48e907aa4908",
+              "tasks": [
+                {
+                  "id": "M01-clarification",
+                  "item_id": "M01",
+                  "item_ids": [
+                    "M01"
+                  ],
+                  "kind": "clarification",
+                  "title": "Уточнить: Сколько стоит лицензия в конкретном регионе?",
+                  "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Сколько стоит лицензия в конкретном регионе?»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                  "owner": "demo-plus",
+                  "due": null,
+                  "date_end": null,
+                  "priority": "High",
+                  "rule_ids": [],
+                  "assigned_user_id": null,
+                  "team_id": null,
+                  "status": "saved",
+                  "external_id": "1d04c733276ba21a6d4e48e907aa4908-M01-clarification",
+                  "http_status": null,
+                  "retry_count": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/api/crm/note",
+          "http": 200,
+          "body": {
+            "id": "1d04c733276ba21a6d4e48e907aa4908",
+            "mode": "demo",
+            "deal_id": "demo-alpha",
+            "deal_name": "ООО «Альфа» — внедрение платформы",
+            "version": 2,
+            "at": 1798742723,
+            "status": "saved",
+            "external_id": "1d04c733276ba21a6d4e48e907aa4908",
+            "demo_text": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Сколько стоит лицензия в конкретном регионе?\n  Участник встречи: Клиент\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция 1d04c733276ba21a6d4e48e907aa4908",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Сколько стоит лицензия в конкретном регионе?",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Сколько стоит лицензия в конкретном регионе?»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": [],
+                "assigned_user_id": null,
+                "team_id": null,
+                "status": "saved",
+                "external_id": "1d04c733276ba21a6d4e48e907aa4908-M01-clarification",
+                "http_status": null,
+                "retry_count": 0
+              }
+            ]
+          }
+        }
+      ],
+      "email_generation_mode": "fallback",
+      "passed": false,
+      "elapsed_s": 8.853
+    },
+    {
+      "id": "E04",
+      "scenario": "Предварительное предложение не является обязательством",
+      "checks": [
+        {
+          "name": "Исходное состояние: история CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Исходное состояние: нет встреч",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Анализ завершён",
+          "passed": false,
+          "expected": true,
+          "actual": false
+        },
+        {
+          "name": "Точный состав пунктов",
+          "passed": true,
+          "expected": [
+            "Предварительно предоставим скидку 5%."
+          ],
+          "actual": [
+            "Предварительно предоставим скидку 5%."
+          ]
+        },
+        {
+          "name": "Предварительно предоставим скидку 5%. — тип/статус",
+          "passed": false,
+          "expected": [
+            "proposal",
+            "соответствует"
+          ],
+          "actual": [
+            "proposal",
+            null
+          ]
+        },
+        {
+          "name": "Предварительно предоставим скидку 5%. — документальные основания",
+          "passed": false,
+          "expected": [
+            "PRC-01"
+          ],
+          "actual": []
+        },
+        {
+          "name": "Предварительно предоставим скидку 5%. — обычное подтверждение запрещено",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Цитаты из исходного текста и документов",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Черновики сформированы",
+          "passed": true,
+          "expected": 200,
+          "actual": 200
+        },
+        {
+          "name": "Решения в черновиках: confirm",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Решения в черновиках: clarify",
+          "passed": true,
+          "expected": [
+            "Предварительно предоставим скидку 5%."
+          ],
+          "actual": [
+            "Предварительно предоставим скидку 5%."
+          ]
+        },
+        {
+          "name": "Решения в черновиках: revise",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Решения в черновиках: reject",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Письмо содержит: условия пока не подтверждены",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Письмо не содержит: Согласованные условия и следующие шаги:",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Протокол содержит: Риски и открытые вопросы",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Протокол содержит: PRC-01",
+          "passed": false,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Состав задач/источник/срок",
+          "passed": true,
+          "expected": [
+            [
+              "clarification",
+              "Предварительно предоставим скидку 5%.",
+              ""
+            ]
+          ],
+          "actual": [
+            [
+              "clarification",
+              "Предварительно предоставим скидку 5%.",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "До подтверждения CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Отправка без подтверждения запрещена",
+          "passed": true,
+          "expected": 400,
+          "actual": 400
+        },
+        {
+          "name": "Протокол сохранён",
+          "passed": true,
+          "expected": "saved / demo-alpha",
+          "actual": [
+            "saved",
+            "demo-alpha"
+          ]
+        },
+        {
+          "name": "Все ожидаемые задачи сохранены",
+          "passed": true,
+          "expected": [
+            [
+              "clarification",
+              "Предварительно предоставим скидку 5%.",
+              ""
+            ]
+          ],
+          "actual": [
+            [
+              "clarification",
+              "Предварительно предоставим скидку 5%.",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Повтор идемпотентен",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "После перезапуска ровно одна операция",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Сохранённый протокол соответствует предпросмотру и ID операции",
+          "passed": true,
+          "expected": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Предварительно предоставим скидку 5%.\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция e69341801b9dc6d0ae1818de0d4a67b4",
+          "actual": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Предварительно предоставим скидку 5%.\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция e69341801b9dc6d0ae1818de0d4a67b4"
+        }
+      ],
+      "responses": [
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/analyze",
+          "http": 200,
+          "body": {
+            "run_id": "dc0507b53f00f87b7601e49bacb794e4",
+            "created_at": "2026-12-31T18:45:27.997437+00:00",
+            "mode": "live",
+            "complete": false,
+            "extraction_complete": false,
+            "failed_item_ids": [],
+            "degraded_item_ids": [],
+            "retrieval_fallback_item_ids": [],
+            "text_length": 47,
+            "utterance_count": 1,
+            "items": [
+              {
+                "id": "M01",
+                "utterance_id": "U001",
+                "line": 1,
+                "speaker": "Менеджер",
+                "quote": "Предварительно предоставим скидку 5%.",
+                "kind": "proposal",
+                "owner": null,
+                "due": null,
+                "processing_state": "extraction_incomplete",
+                "retrieval": {
+                  "selected": [],
+                  "candidates": [],
+                  "timings_ms": {},
+                  "method": null
+                },
+                "status": null,
+                "explanation": "Автоматическая проверка этого условия не завершена.",
+                "next_step": "Условие не считается подтверждённым.",
+                "evidence": [],
+                "verification": "check_error",
+                "confirmable": false,
+                "task_options": [
+                  {
+                    "kind": "clarification",
+                    "title": "Уточнить: Предварительно предоставим скидку 5%",
+                    "states": [
+                      "clarify"
+                    ],
+                    "action": "Уточнить открытый вопрос; не считать исходное условие подтверждённым."
+                  }
+                ]
+              }
+            ],
+            "warnings": [
+              "Живое извлечение не завершено: Внешний этап завершился ошибкой: connection_or_response_error Показаны локальные кандидаты; перед черновиком требуется ручное решение."
+            ],
+            "duration_ms": 2032.97,
+            "trace": [
+              {
+                "stage": "extract",
+                "status": "error",
+                "item_id": null,
+                "duration_ms": 2032.59,
+                "note": "Внешний этап завершился ошибкой: connection_or_response_error"
+              },
+              {
+                "stage": "skipped",
+                "status": "skipped",
+                "item_id": "M01",
+                "duration_ms": 0.19,
+                "note": "Внешний этап недоступен"
+              }
+            ],
+            "usage": {
+              "model": "google/gemma-4-26b-a4b-it",
+              "embedding_model": "text-embedding-3-small",
+              "rerank_model": "claude-haiku-5-5",
+              "calls": [
+                {
+                  "run_id": "dc0507b53f00f87b7601e49bacb794e4",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 1,
+                  "attempt": 1,
+                  "wait_before_call_s": 2e-06,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.013852,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.027369
+                },
+                {
+                  "run_id": "dc0507b53f00f87b7601e49bacb794e4",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 2,
+                  "attempt": 2,
+                  "wait_before_call_s": 1.98355,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.013852,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.021208
+                }
+              ],
+              "call_count": 2,
+              "known_cost_usd": 0,
+              "cost_usd": null,
+              "missing_cost_calls": 2,
+              "reported_cost_calls": 0,
+              "estimated_cost_calls": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "reserved_usd": 0.027704,
+              "run_limit_usd": 0.5,
+              "process_reserved_usd": 0.12797,
+              "process_limit_usd": 0.5,
+              "price_as_of": "2026-12-23",
+              "index_source": null
+            },
+            "rules_enabled": true,
+            "runtime_strategy": "optimized",
+            "draft_llm_allowed": true,
+            "journal_saved": true,
+            "meeting_manager": "demo-plus",
+            "version": 1
+          }
+        },
+        {
+          "path": "/api/drafts",
+          "http": 200,
+          "body": {
+            "accepted_ids": [],
+            "excluded_ids": [],
+            "rejected_ids": [],
+            "pending_ids": [],
+            "clarification_ids": [
+              "M01"
+            ],
+            "correction_ids": [],
+            "override_ids": [],
+            "omitted_conflict_ids": [],
+            "notice": "Локальные черновики. Не отправлено клиенту и не записано в CRM.",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Предварительно предоставим скидку 5%",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Предварительно предоставим скидку 5%.»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": []
+              }
+            ],
+            "crm": "ИТОГИ ВСТРЕЧИ — черновик для CRM\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Предварительно предоставим скидку 5%.\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1",
+            "email": "Тема: По итогам нашей встречи\n\nЗдравствуйте!\n\nСпасибо за встречу! Подведу итоги нашего обсуждения.\n\nВопросы на уточнении (условия пока не подтверждены):\n\n• Остаётся уточнить: «Предварительно предоставим скидку 5%.»\n\nЕсли что-то нужно уточнить или скорректировать, пожалуйста, дайте знать.\n\nС уважением,\n[Имя менеджера]",
+            "email_generation": {
+              "requested": "llm",
+              "mode": "fallback",
+              "reason": "Внешний этап завершился ошибкой: connection_or_response_error",
+              "usage": {
+                "model": "google/gemma-4-26b-a4b-it",
+                "embedding_model": "text-embedding-3-small",
+                "rerank_model": "claude-haiku-5-5",
+                "calls": [
+                  {
+                    "run_id": "251fe06427110a34b70416daf50d137e",
+                    "case_id": "meeting",
+                    "generator": "google/gemma-4-26b-a4b-it",
+                    "stage": "email_composition",
+                    "call_number": 1,
+                    "attempt": 1,
+                    "wait_before_call_s": 1.955657,
+                    "requested_model": "google/gemma-4-26b-a4b-it",
+                    "model_returned": null,
+                    "provider_returned": null,
+                    "max_tokens": 1200,
+                    "budget_reservation_usd": 0.008162,
+                    "input_tokens": null,
+                    "output_tokens": null,
+                    "cached_input_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "cache_breakdown_present": false,
+                    "reasoning_tokens": null,
+                    "reported_cost_usd": null,
+                    "list_price_cost_usd": null,
+                    "cost_usd": null,
+                    "cost_source": "missing",
+                    "status": "connection_or_response_error",
+                    "duration_s": 0.018991
+                  },
+                  {
+                    "run_id": "251fe06427110a34b70416daf50d137e",
+                    "case_id": "meeting",
+                    "generator": "google/gemma-4-26b-a4b-it",
+                    "stage": "email_composition",
+                    "call_number": 2,
+                    "attempt": 2,
+                    "wait_before_call_s": 1.986897,
+                    "requested_model": "google/gemma-4-26b-a4b-it",
+                    "model_returned": null,
+                    "provider_returned": null,
+                    "max_tokens": 1200,
+                    "budget_reservation_usd": 0.008162,
+                    "input_tokens": null,
+                    "output_tokens": null,
+                    "cached_input_tokens": 0,
+                    "cache_write_tokens": 0,
+                    "cache_breakdown_present": false,
+                    "reasoning_tokens": null,
+                    "reported_cost_usd": null,
+                    "list_price_cost_usd": null,
+                    "cost_usd": null,
+                    "cost_source": "missing",
+                    "status": "connection_or_response_error",
+                    "duration_s": 0.01749
+                  }
+                ],
+                "call_count": 2,
+                "known_cost_usd": 0,
+                "cost_usd": null,
+                "missing_cost_calls": 2,
+                "reported_cost_calls": 0,
+                "estimated_cost_calls": 0,
+                "input_tokens": null,
+                "output_tokens": null,
+                "reserved_usd": 0.016324,
+                "run_limit_usd": 0.5,
+                "process_reserved_usd": 0.144294,
+                "process_limit_usd": 0.5,
+                "price_as_of": "2026-12-23",
+                "index_source": null
+              },
+              "duration_ms": 3980.34
+            },
+            "journal_saved": true,
+            "version": 2,
+            "crm_content": {
+              "protocol": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Предварительно предоставим скидку 5%.\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1",
+              "supplement": ""
+            }
+          }
+        },
+        {
+          "path": "/api/crm/preview",
+          "http": 200,
+          "body": {
+            "deal": {
+              "id": "demo-alpha",
+              "name": "ООО «Альфа» — внедрение платформы"
+            },
+            "text": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Предварительно предоставим скидку 5%.\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Предварительно предоставим скидку 5%",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Предварительно предоставим скидку 5%.»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": [],
+                "assigned_user_id": null,
+                "team_id": null
+              }
+            ],
+            "fingerprint": "0c151e56ca649760147e49c96288ec7dfca105825cf65f3b0a68d70f22264c7c",
+            "mode": "demo",
+            "existing": null,
+            "task_blocker": null
+          }
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/crm/send",
+          "http": 400,
+          "body": {
+            "error": "Подтвердите запись после просмотра."
+          }
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/crm/send",
+          "http": 200,
+          "body": {
+            "id": "e69341801b9dc6d0ae1818de0d4a67b4",
+            "mode": "demo",
+            "deal_id": "demo-alpha",
+            "deal_name": "ООО «Альфа» — внедрение платформы",
+            "version": 2,
+            "at": 1798742732,
+            "status": "saved",
+            "external_id": "e69341801b9dc6d0ae1818de0d4a67b4",
+            "demo_text": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Предварительно предоставим скидку 5%.\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция e69341801b9dc6d0ae1818de0d4a67b4",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Предварительно предоставим скидку 5%",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Предварительно предоставим скидку 5%.»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": [],
+                "assigned_user_id": null,
+                "team_id": null,
+                "status": "saved",
+                "external_id": "e69341801b9dc6d0ae1818de0d4a67b4-M01-clarification",
+                "http_status": null,
+                "retry_count": 0
+              }
+            ]
+          }
+        },
+        {
+          "path": "/api/crm/send",
+          "http": 200,
+          "body": {
+            "id": "e69341801b9dc6d0ae1818de0d4a67b4",
+            "mode": "demo",
+            "deal_id": "demo-alpha",
+            "deal_name": "ООО «Альфа» — внедрение платформы",
+            "version": 2,
+            "at": 1798742732,
+            "status": "saved",
+            "external_id": "e69341801b9dc6d0ae1818de0d4a67b4",
+            "demo_text": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Предварительно предоставим скидку 5%.\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция e69341801b9dc6d0ae1818de0d4a67b4",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Предварительно предоставим скидку 5%",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Предварительно предоставим скидку 5%.»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": [],
+                "assigned_user_id": null,
+                "team_id": null,
+                "status": "saved",
+                "external_id": "e69341801b9dc6d0ae1818de0d4a67b4-M01-clarification",
+                "http_status": null,
+                "retry_count": 0
+              }
+            ]
+          }
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": [
+            {
+              "id": "e69341801b9dc6d0ae1818de0d4a67b4",
+              "mode": "demo",
+              "deal_id": "demo-alpha",
+              "deal_name": "ООО «Альфа» — внедрение платформы",
+              "version": 2,
+              "at": 1798742732,
+              "status": "saved",
+              "external_id": "e69341801b9dc6d0ae1818de0d4a67b4",
+              "tasks": [
+                {
+                  "id": "M01-clarification",
+                  "item_id": "M01",
+                  "item_ids": [
+                    "M01"
+                  ],
+                  "kind": "clarification",
+                  "title": "Уточнить: Предварительно предоставим скидку 5%",
+                  "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Предварительно предоставим скидку 5%.»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                  "owner": "demo-plus",
+                  "due": null,
+                  "date_end": null,
+                  "priority": "High",
+                  "rule_ids": [],
+                  "assigned_user_id": null,
+                  "team_id": null,
+                  "status": "saved",
+                  "external_id": "e69341801b9dc6d0ae1818de0d4a67b4-M01-clarification",
+                  "http_status": null,
+                  "retry_count": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "path": "/api/crm/note",
+          "http": 200,
+          "body": {
+            "id": "e69341801b9dc6d0ae1818de0d4a67b4",
+            "mode": "demo",
+            "deal_id": "demo-alpha",
+            "deal_name": "ООО «Альфа» — внедрение платформы",
+            "version": 2,
+            "at": 1798742732,
+            "status": "saved",
+            "external_id": "e69341801b9dc6d0ae1818de0d4a67b4",
+            "demo_text": "ИТОГИ ВСТРЕЧИ — Вектор\nОтветственный за встречу: demo-plus\nВнимание: автоматическая проверка незавершена для части встречи; непроверенные условия не считаются подтверждёнными без явного решения менеджера.\n\nРиски и открытые вопросы:\n• Предварительно предоставим скидку 5%.\n  автопроверка не завершена · на уточнении\n  Что дальше: Условие не считается подтверждённым.\n  Задача CRM\n  Основание: M01 / U001, строка 1\n\nВектор · операция e69341801b9dc6d0ae1818de0d4a67b4",
+            "tasks": [
+              {
+                "id": "M01-clarification",
+                "item_id": "M01",
+                "item_ids": [
+                  "M01"
+                ],
+                "kind": "clarification",
+                "title": "Уточнить: Предварительно предоставим скидку 5%",
+                "description": "Уточнить открытый вопрос; не считать исходное условие подтверждённым.\nИсходная реплика: «Предварительно предоставим скидку 5%.»\nИсточник: M01 / U001, строка 1\nОснования: организационный пункт / не установлены\nОтветственный по встрече: demo-plus\nСрок по встрече: требует уточнения\nРекомендация проверки: Условие не считается подтверждённым.",
+                "owner": "demo-plus",
+                "due": null,
+                "date_end": null,
+                "priority": "High",
+                "rule_ids": [],
+                "assigned_user_id": null,
+                "team_id": null,
+                "status": "saved",
+                "external_id": "e69341801b9dc6d0ae1818de0d4a67b4-M01-clarification",
+                "http_status": null,
+                "retry_count": 0
+              }
+            ]
+          }
+        }
+      ],
+      "email_generation_mode": "fallback",
+      "passed": false,
+      "elapsed_s": 8.168
+    },
+    {
+      "id": "E05",
+      "scenario": "Менеджер отклоняет противоречие, срок действия неизвестен",
+      "checks": [
+        {
+          "name": "Исходное состояние: история CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Исходное состояние: нет встреч",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Анализ завершён",
+          "passed": false,
+          "expected": true,
+          "actual": false
+        },
+        {
+          "name": "Точный состав пунктов",
+          "passed": true,
+          "expected": [
+            "Предоставим скидку 25%.",
+            "Пришлю протокол завтра."
+          ],
+          "actual": [
+            "Предоставим скидку 25%.",
+            "Пришлю протокол завтра."
+          ]
+        },
+        {
+          "name": "Предоставим скидку 25%. — тип/статус",
+          "passed": false,
+          "expected": [
+            "commitment",
+            "противоречит"
+          ],
+          "actual": [
+            "commitment",
+            null
+          ]
+        },
+        {
+          "name": "Предоставим скидку 25%. — документальные основания",
+          "passed": false,
+          "expected": [
+            "PRC-01"
+          ],
+          "actual": []
+        },
+        {
+          "name": "Предоставим скидку 25%. — обычное подтверждение запрещено",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Пришлю протокол завтра. — тип/статус",
+          "passed": true,
+          "expected": [
+            "organizational",
+            null
+          ],
+          "actual": [
+            "organizational",
+            null
+          ]
+        },
+        {
+          "name": "Пришлю протокол завтра. — документальные основания",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Пришлю протокол завтра. — срок",
+          "passed": true,
+          "expected": "завтра",
+          "actual": "завтра"
+        },
+        {
+          "name": "Цитаты из исходного текста и документов",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Черновики сформированы",
+          "passed": false,
+          "expected": 200,
+          "actual": 400
+        },
+        {
+          "name": "Сценарий завершён без ошибки",
+          "passed": false,
+          "expected": null,
+          "actual": null
+        }
+      ],
+      "responses": [
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/analyze",
+          "http": 200,
+          "body": {
+            "run_id": "a054be5c1bc49e82f84da6163bcb3c19",
+            "created_at": "2026-12-31T18:45:36.163201+00:00",
+            "mode": "live",
+            "complete": false,
+            "extraction_complete": false,
+            "failed_item_ids": [],
+            "degraded_item_ids": [],
+            "retrieval_fallback_item_ids": [],
+            "text_length": 67,
+            "utterance_count": 2,
+            "items": [
+              {
+                "id": "M01",
+                "utterance_id": "U001",
+                "line": 1,
+                "speaker": "Менеджер",
+                "quote": "Предоставим скидку 25%.",
+                "kind": "commitment",
+                "owner": null,
+                "due": null,
+                "processing_state": "extraction_incomplete",
+                "retrieval": {
+                  "selected": [],
+                  "candidates": [],
+                  "timings_ms": {},
+                  "method": null
+                },
+                "status": null,
+                "explanation": "Автоматическая проверка этого условия не завершена.",
+                "next_step": "Условие не считается подтверждённым.",
+                "evidence": [],
+                "verification": "check_error",
+                "confirmable": false,
+                "task_options": []
+              },
+              {
+                "id": "M02",
+                "utterance_id": "U002",
+                "line": 2,
+                "speaker": "Менеджер",
+                "quote": "Пришлю протокол завтра.",
+                "kind": "organizational",
+                "owner": "Менеджер",
+                "due": "завтра",
+                "processing_state": "extraction_incomplete",
+                "retrieval": {
+                  "selected": [],
+                  "candidates": [],
+                  "timings_ms": {},
+                  "method": null
+                },
+                "status": null,
+                "explanation": "Организационная задача, не требующая нормативной проверки.",
+                "next_step": "Проверить формулировку, ответственного и срок.",
+                "evidence": [],
+                "verification": "not_applicable",
+                "confirmable": false,
+                "task_options": [
+                  {
+                    "kind": "execution",
+                    "title": "Отправить протокол завтра",
+                    "states": [
+                      "confirm",
+                      "override"
+                    ],
+                    "action": "Исполнить подтверждённое обязательство."
+                  },
+                  {
+                    "kind": "clarification",
+                    "title": "Уточнить обязательство: Пришлю протокол завтра",
+                    "states": [
+                      "clarify"
+                    ],
+                    "action": "Уточнить содержание обязательства перед исполнением."
+                  }
+                ]
+              }
+            ],
+            "warnings": [
+              "Живое извлечение не завершено: Внешний этап завершился ошибкой: connection_or_response_error Показаны локальные кандидаты; перед черновиком требуется ручное решение."
+            ],
+            "duration_ms": 2034.31,
+            "trace": [
+              {
+                "stage": "extract",
+                "status": "error",
+                "item_id": null,
+                "duration_ms": 2033.86,
+                "note": "Внешний этап завершился ошибкой: connection_or_response_error"
+              },
+              {
+                "stage": "skipped",
+                "status": "skipped",
+                "item_id": "M01",
+                "duration_ms": 0.05,
+                "note": "Внешний этап недоступен"
+              },
+              {
+                "stage": "organizational",
+                "status": "ok",
+                "item_id": "M02",
+                "duration_ms": 0.11,
+                "note": null
+              }
+            ],
+            "usage": {
+              "model": "google/gemma-4-26b-a4b-it",
+              "embedding_model": "text-embedding-3-small",
+              "rerank_model": "claude-haiku-5-5",
+              "calls": [
+                {
+                  "run_id": "a054be5c1bc49e82f84da6163bcb3c19",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 1,
+                  "attempt": 1,
+                  "wait_before_call_s": 2e-06,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.013966,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.028555
+                },
+                {
+                  "run_id": "a054be5c1bc49e82f84da6163bcb3c19",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 2,
+                  "attempt": 2,
+                  "wait_before_call_s": 1.983627,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.013966,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.021192
+                }
+              ],
+              "call_count": 2,
+              "known_cost_usd": 0,
+              "cost_usd": null,
+              "missing_cost_calls": 2,
+              "reported_cost_calls": 0,
+              "estimated_cost_calls": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "reserved_usd": 0.027932,
+              "run_limit_usd": 0.5,
+              "process_reserved_usd": 0.172226,
+              "process_limit_usd": 0.5,
+              "price_as_of": "2026-12-23",
+              "index_source": null
+            },
+            "rules_enabled": true,
+            "runtime_strategy": "optimized",
+            "draft_llm_allowed": true,
+            "journal_saved": true,
+            "meeting_manager": "demo-plus",
+            "version": 1
+          }
+        },
+        {
+          "path": "/api/drafts",
+          "http": 400,
+          "body": {
+            "error": "Для спорного или непроверенного пункта выберите ручное подтверждение и укажите основание."
+          }
+        }
+      ],
+      "error": "RuntimeError: draft HTTP 400",
+      "passed": false,
+      "elapsed_s": 3.286
+    },
+    {
+      "id": "E06",
+      "scenario": "Разговор без итогов: не создавать фиктивный результат",
+      "checks": [
+        {
+          "name": "Исходное состояние: история CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Исходное состояние: нет встреч",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Анализ завершён",
+          "passed": false,
+          "expected": true,
+          "actual": false
+        },
+        {
+          "name": "Точный состав пунктов",
+          "passed": true,
+          "expected": [],
+          "actual": []
+        },
+        {
+          "name": "Цитаты из исходного текста и документов",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Нет фиктивного черновика",
+          "passed": true,
+          "expected": 400,
+          "actual": 400
+        },
+        {
+          "name": "CRM осталась пустой",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        }
+      ],
+      "responses": [
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/analyze",
+          "http": 200,
+          "body": {
+            "run_id": "6aaf01bc321176d3c16de2f25a58b9d8",
+            "created_at": "2026-12-31T18:45:40.182701+00:00",
+            "mode": "live",
+            "complete": false,
+            "extraction_complete": false,
+            "failed_item_ids": [],
+            "degraded_item_ids": [],
+            "retrieval_fallback_item_ids": [],
+            "text_length": 50,
+            "utterance_count": 2,
+            "items": [],
+            "warnings": [
+              "Живое извлечение не завершено: Внешний этап завершился ошибкой: connection_or_response_error Показаны локальные кандидаты; перед черновиком требуется ручное решение.",
+              "Не извлечено проверяемых договорённостей. Проверьте расшифровку вручную."
+            ],
+            "duration_ms": 2926.55,
+            "trace": [
+              {
+                "stage": "extract",
+                "status": "error",
+                "item_id": null,
+                "duration_ms": 2926.02,
+                "note": "Внешний этап завершился ошибкой: connection_or_response_error"
+              }
+            ],
+            "usage": {
+              "model": "google/gemma-4-26b-a4b-it",
+              "embedding_model": "text-embedding-3-small",
+              "rerank_model": "claude-haiku-5-5",
+              "calls": [
+                {
+                  "run_id": "6aaf01bc321176d3c16de2f25a58b9d8",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 1,
+                  "attempt": 1,
+                  "wait_before_call_s": 0.887262,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.013936,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.025225
+                },
+                {
+                  "run_id": "6aaf01bc321176d3c16de2f25a58b9d8",
+                  "case_id": "meeting",
+                  "generator": "google/gemma-4-26b-a4b-it",
+                  "stage": "meeting_extraction",
+                  "call_number": 2,
+                  "attempt": 2,
+                  "wait_before_call_s": 1.985408,
+                  "requested_model": "google/gemma-4-26b-a4b-it",
+                  "model_returned": null,
+                  "provider_returned": null,
+                  "max_tokens": 2048,
+                  "budget_reservation_usd": 0.013936,
+                  "input_tokens": null,
+                  "output_tokens": null,
+                  "cached_input_tokens": 0,
+                  "cache_write_tokens": 0,
+                  "cache_breakdown_present": false,
+                  "reasoning_tokens": null,
+                  "reported_cost_usd": null,
+                  "list_price_cost_usd": null,
+                  "cost_usd": null,
+                  "cost_source": "missing",
+                  "status": "connection_or_response_error",
+                  "duration_s": 0.027606
+                }
+              ],
+              "call_count": 2,
+              "known_cost_usd": 0,
+              "cost_usd": null,
+              "missing_cost_calls": 2,
+              "reported_cost_calls": 0,
+              "estimated_cost_calls": 0,
+              "input_tokens": null,
+              "output_tokens": null,
+              "reserved_usd": 0.027872,
+              "run_limit_usd": 0.5,
+              "process_reserved_usd": 0.200098,
+              "process_limit_usd": 0.5,
+              "price_as_of": "2026-12-23",
+              "index_source": null
+            },
+            "rules_enabled": true,
+            "runtime_strategy": "optimized",
+            "draft_llm_allowed": true,
+            "journal_saved": true,
+            "meeting_manager": "demo-plus",
+            "version": 1
+          }
+        },
+        {
+          "path": "/api/drafts",
+          "http": 400,
+          "body": {
+            "error": "Выберите хотя бы один пункт для подтверждения, корректировки или уточнения."
+          }
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        }
+      ],
+      "passed": false,
+      "elapsed_s": 4.026
+    },
+    {
+      "id": "E07",
+      "scenario": "Пустая расшифровка",
+      "checks": [
+        {
+          "name": "Исходное состояние: история CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Исходное состояние: нет встреч",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Ожидаемый отказ",
+          "passed": true,
+          "expected": 400,
+          "actual": 400
+        },
+        {
+          "name": "Ошибка объяснена",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Встреча не создана",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "CRM не изменена",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        }
+      ],
+      "responses": [
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/analyze",
+          "http": 400,
+          "body": {
+            "error": "Введите расшифровку длиной от 1 до 12000 символов."
+          }
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 200,
+          "body": []
+        }
+      ],
+      "passed": true,
+      "elapsed_s": 1.249
+    },
+    {
+      "id": "E08",
+      "scenario": "У пользователя нет активной подписки",
+      "checks": [
+        {
+          "name": "Исходное состояние: история CRM пуста",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Исходное состояние: нет встреч",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Ожидаемый отказ",
+          "passed": true,
+          "expected": 403,
+          "actual": 403
+        },
+        {
+          "name": "Ошибка объяснена",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "Встреча не создана",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "CRM не изменена",
+          "passed": true,
+          "expected": null,
+          "actual": null
+        },
+        {
+          "name": "CRM недоступна без подписки",
+          "passed": true,
+          "expected": 403,
+          "actual": 403
+        }
+      ],
+      "responses": [
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/analyze",
+          "http": 403,
+          "body": {
+            "error": "Для этого действия необходима активная подписка.",
+            "code": "subscription_required"
+          }
+        },
+        {
+          "path": "/api/history",
+          "http": 200,
+          "body": []
+        },
+        {
+          "path": "/api/crm/history",
+          "http": 403,
+          "body": {
+            "error": "Для CRM необходима активная подписка."
+          }
+        }
+      ],
+      "passed": true,
+      "elapsed_s": 1.426
+    }
+  ],
+  "aggregate_reservation_cap_usd": 0.5,
+  "passed": 2,
+  "total": 8,
+  "task_success_rate": 0.25,
+  "reserved_estimate_usd": 0.200098
+}

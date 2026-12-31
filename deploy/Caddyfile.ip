@@ -1,0 +1,20 @@
+{
+    default_sni {$VEKTOR_DOMAIN}
+}
+https://{$VEKTOR_DOMAIN} {
+    tls {
+        issuer acme {
+            profile shortlived
+        }
+    }
+    encode gzip zstd
+    request_body {
+        max_size 3MB
+    }
+    reverse_proxy vektor:8765 {
+        transport http {
+            dial_timeout 5s
+            response_header_timeout 300s
+        }
+    }
+}

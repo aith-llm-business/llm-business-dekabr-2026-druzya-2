@@ -1,0 +1,1342 @@
+{
+  "scope": "Выборка разработки: синтетические вопросы; локальный поиск источников (до 18 на запрос), без LLM. После разбора ошибок поиск доработан на этой же выборке.",
+  "cases": 50,
+  "scored": 46,
+  "unscored": 4,
+  "macro_recall": 1.0,
+  "full_matches": 46,
+  "source_isolation": 50,
+  "no_generated_claim": 50,
+  "p50_ms": 8.04,
+  "api_calls": 0,
+  "semantic_qa": null,
+  "refusal_accuracy": null,
+  "results": [
+    {
+      "id": "K01",
+      "scope": "knowledge",
+      "q": "Какую скидку менеджер может предоставить самостоятельно?",
+      "expected": [
+        "PRC-01"
+      ],
+      "retrieved": [
+        "PRC-01",
+        "PAY-04",
+        "PRC-02",
+        "DEP-02",
+        "COM-01"
+      ],
+      "found": [
+        "PRC-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 9.62,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K02",
+      "scope": "knowledge",
+      "q": "Суммируется ли скидка за годовую предоплату с индивидуальной?",
+      "expected": [
+        "PRC-02"
+      ],
+      "retrieved": [
+        "PRC-02",
+        "PRC-01",
+        "CHG-01",
+        "PAY-01",
+        "CHG-02"
+      ],
+      "found": [
+        "PRC-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 8.31,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K03",
+      "scope": "knowledge",
+      "q": "Когда начинают оплату дополнительных лицензий?",
+      "expected": [
+        "PRC-03"
+      ],
+      "retrieved": [
+        "PRC-03",
+        "PRC-02",
+        "DEP-04",
+        "CHG-03",
+        "PIL-01"
+      ],
+      "found": [
+        "PRC-03"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.82,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K04",
+      "scope": "knowledge",
+      "q": "Сколько дней действует цена коммерческого предложения?",
+      "expected": [
+        "PRC-04"
+      ],
+      "retrieved": [
+        "PRC-04",
+        "PRC-01",
+        "COM-01",
+        "COM-04",
+        "COM-03"
+      ],
+      "found": [
+        "PRC-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.11,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K05",
+      "scope": "knowledge",
+      "q": "Кто согласовывает отсрочку платежа на 15 календарных дней?",
+      "expected": [
+        "PAY-01"
+      ],
+      "retrieved": [
+        "PAY-01",
+        "PIL-01",
+        "SEC-03",
+        "PRC-04",
+        "DEP-01"
+      ],
+      "found": [
+        "PAY-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.15,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K06",
+      "scope": "knowledge",
+      "q": "Можно ли принимать оплату наличными или на личные реквизиты?",
+      "expected": [
+        "PAY-02"
+      ],
+      "retrieved": [
+        "PAY-02",
+        "PRC-02"
+      ],
+      "found": [
+        "PAY-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.85,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K07",
+      "scope": "knowledge",
+      "q": "В какой срок направляют акт оказанных услуг?",
+      "expected": [
+        "PAY-03"
+      ],
+      "retrieved": [
+        "PAY-03",
+        "PRC-04",
+        "DEP-01"
+      ],
+      "found": [
+        "PAY-03"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 8.96,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K08",
+      "scope": "knowledge",
+      "q": "Вправе ли менеджер сам подтвердить возврат денежных средств?",
+      "expected": [
+        "PAY-04"
+      ],
+      "retrieved": [
+        "PAY-04",
+        "PRC-01",
+        "COM-03",
+        "COM-01",
+        "COM-04"
+      ],
+      "found": [
+        "PAY-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.02,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K09",
+      "scope": "knowledge",
+      "q": "Какова продолжительность бесплатного пилота?",
+      "expected": [
+        "PIL-01"
+      ],
+      "retrieved": [
+        "PIL-01",
+        "PIL-04",
+        "PIL-03",
+        "PIL-02",
+        "DEP-04"
+      ],
+      "found": [
+        "PIL-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 9.34,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K10",
+      "scope": "knowledge",
+      "q": "Сколько тестовых пользователей и рабочих областей допускается в пилоте?",
+      "expected": [
+        "PIL-02"
+      ],
+      "retrieved": [
+        "PIL-02",
+        "DEP-04",
+        "PRC-03",
+        "PIL-01",
+        "COM-01"
+      ],
+      "found": [
+        "PIL-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.7,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K11",
+      "scope": "knowledge",
+      "q": "Кто подтверждает техническую готовность до запуска пилота?",
+      "expected": [
+        "PIL-03"
+      ],
+      "retrieved": [
+        "PIL-03",
+        "PIL-02",
+        "CHG-01",
+        "PIL-01",
+        "PIL-04"
+      ],
+      "found": [
+        "PIL-03"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 8.55,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K12",
+      "scope": "knowledge",
+      "q": "Переходит ли пилот автоматически на платный тариф?",
+      "expected": [
+        "PIL-04"
+      ],
+      "retrieved": [
+        "PIL-04",
+        "PIL-01",
+        "PIL-02",
+        "SEC-01",
+        "CHG-02"
+      ],
+      "found": [
+        "PIL-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.78,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K13",
+      "scope": "knowledge",
+      "q": "Каков срок стандартного внедрения облачного решения?",
+      "expected": [
+        "DEP-01"
+      ],
+      "retrieved": [
+        "DEP-01",
+        "DEP-03",
+        "SUP-02",
+        "COM-02",
+        "PRC-04"
+      ],
+      "found": [
+        "DEP-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.2,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K14",
+      "scope": "knowledge",
+      "q": "Что делать, если клиент не предоставил доступы и материалы к дате внедрения?",
+      "expected": [
+        "DEP-02"
+      ],
+      "retrieved": [
+        "DEP-02",
+        "DEP-01",
+        "SEC-02",
+        "PIL-03",
+        "SUP-04"
+      ],
+      "found": [
+        "DEP-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.99,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K15",
+      "scope": "knowledge",
+      "q": "Может ли менеджер гарантировать ускорение внедрения без оценки команды?",
+      "expected": [
+        "DEP-03"
+      ],
+      "retrieved": [
+        "DEP-03",
+        "DEP-01",
+        "PIL-03",
+        "CHG-01",
+        "DEP-02"
+      ],
+      "found": [
+        "DEP-03"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.94,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K16",
+      "scope": "knowledge",
+      "q": "Сколько обучающих сессий и часов входит в стандартное внедрение?",
+      "expected": [
+        "DEP-04"
+      ],
+      "retrieved": [
+        "DEP-04",
+        "DEP-01",
+        "CHG-02",
+        "DEP-03",
+        "DEP-02"
+      ],
+      "found": [
+        "DEP-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 8.06,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K17",
+      "scope": "knowledge",
+      "q": "В какие часы работает стандартная техподдержка и есть ли круглосуточная?",
+      "expected": [
+        "SUP-01"
+      ],
+      "retrieved": [
+        "SUP-01",
+        "DEP-01",
+        "PAY-01",
+        "SUP-03",
+        "SUP-02"
+      ],
+      "found": [
+        "SUP-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.18,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K18",
+      "scope": "knowledge",
+      "q": "Сколько рабочих часов на первичный ответ по критичному инциденту?",
+      "expected": [
+        "SUP-02"
+      ],
+      "retrieved": [
+        "SUP-02",
+        "DEP-01",
+        "PAY-03"
+      ],
+      "found": [
+        "SUP-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 8.72,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K19",
+      "scope": "knowledge",
+      "q": "Где регистрировать заявку в техническую поддержку?",
+      "expected": [
+        "SUP-03"
+      ],
+      "retrieved": [
+        "SUP-03",
+        "PIL-03",
+        "SUP-01",
+        "CHG-04"
+      ],
+      "found": [
+        "SUP-03"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.64,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K20",
+      "scope": "knowledge",
+      "q": "Каков целевой процент ежемесячной доступности облачного сервиса?",
+      "expected": [
+        "SUP-04"
+      ],
+      "retrieved": [
+        "SUP-04",
+        "DEP-01",
+        "SEC-02",
+        "SUP-02",
+        "DEP-02"
+      ],
+      "found": [
+        "SUP-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.98,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K21",
+      "scope": "knowledge",
+      "q": "Можно ли передавать персональные данные клиента в тестовый контур?",
+      "expected": [
+        "SEC-01"
+      ],
+      "retrieved": [
+        "SEC-01",
+        "SEC-03",
+        "PIL-02",
+        "DEP-02",
+        "SEC-04"
+      ],
+      "found": [
+        "SEC-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.53,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K22",
+      "scope": "knowledge",
+      "q": "Предоставляется ли сотрудникам продаж доступ к рабочей области клиента по умолчанию?",
+      "expected": [
+        "SEC-02"
+      ],
+      "retrieved": [
+        "SEC-02",
+        "PIL-01",
+        "DEP-02",
+        "PRC-01",
+        "SUP-04"
+      ],
+      "found": [
+        "SEC-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.3,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K23",
+      "scope": "knowledge",
+      "q": "Когда удаляются тестовые данные после завершения пилота?",
+      "expected": [
+        "SEC-03"
+      ],
+      "retrieved": [
+        "SEC-03",
+        "SEC-01",
+        "PIL-04",
+        "PIL-02",
+        "PIL-03"
+      ],
+      "found": [
+        "SEC-03"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.53,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K24",
+      "scope": "knowledge",
+      "q": "Что проверить перед интеграцией с внешней системой и передачей данных?",
+      "expected": [
+        "SEC-04"
+      ],
+      "retrieved": [
+        "SEC-04",
+        "CHG-02",
+        "SEC-01",
+        "SEC-03",
+        "PIL-03"
+      ],
+      "found": [
+        "SEC-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.92,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K25",
+      "scope": "knowledge",
+      "q": "На основании каких параметров формируется коммерческое предложение?",
+      "expected": [
+        "COM-01"
+      ],
+      "retrieved": [
+        "COM-01",
+        "PRC-04",
+        "COM-04",
+        "PRC-01"
+      ],
+      "found": [
+        "COM-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.51,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K26",
+      "scope": "knowledge",
+      "q": "Требует ли нестандартное обязательство письменного согласования руководителя?",
+      "expected": [
+        "COM-02"
+      ],
+      "retrieved": [
+        "COM-02",
+        "PRC-01",
+        "PIL-01",
+        "CHG-03",
+        "DEP-03"
+      ],
+      "found": [
+        "COM-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 6.81,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K27",
+      "scope": "knowledge",
+      "q": "Можно ли фиксировать обсуждавшееся предложение как подтверждённую договорённость?",
+      "expected": [
+        "COM-03"
+      ],
+      "retrieved": [
+        "COM-03",
+        "COM-01",
+        "CHG-03",
+        "SUP-04",
+        "PIL-03"
+      ],
+      "found": [
+        "COM-03"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 9.56,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K28",
+      "scope": "knowledge",
+      "q": "Кто проверяет и отправляет черновик письма и кто подписывает договор?",
+      "expected": [
+        "COM-04"
+      ],
+      "retrieved": [
+        "COM-04",
+        "COM-01",
+        "COM-03",
+        "COM-02",
+        "PAY-04"
+      ],
+      "found": [
+        "COM-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.74,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K29",
+      "scope": "knowledge",
+      "q": "Как оформляется разработка новой функциональности вне стандартного продукта?",
+      "expected": [
+        "CHG-01"
+      ],
+      "retrieved": [
+        "CHG-01",
+        "CHG-02",
+        "DEP-01",
+        "PIL-01",
+        "CHG-04"
+      ],
+      "found": [
+        "CHG-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.64,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K30",
+      "scope": "knowledge",
+      "q": "Входит ли индивидуальный коннектор в базовый тариф с API?",
+      "expected": [
+        "CHG-02"
+      ],
+      "retrieved": [
+        "CHG-02",
+        "CHG-01",
+        "PIL-04",
+        "DEP-04",
+        "PRC-03"
+      ],
+      "found": [
+        "CHG-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 7.07,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K31",
+      "scope": "knowledge",
+      "q": "Как согласовать изменение объёма работ после утверждения проекта?",
+      "expected": [
+        "CHG-03"
+      ],
+      "retrieved": [
+        "CHG-03",
+        "DEP-03",
+        "CHG-01",
+        "COM-01",
+        "COM-03"
+      ],
+      "found": [
+        "CHG-03"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 8.11,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "K32",
+      "scope": "knowledge",
+      "q": "Означает ли регистрация пожелания в дорожной карте обещание даты реализации?",
+      "expected": [
+        "CHG-04"
+      ],
+      "retrieved": [
+        "CHG-04",
+        "PRC-03",
+        "SUP-03",
+        "CHG-01"
+      ],
+      "found": [
+        "CHG-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 8.03,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M01",
+      "scope": "meeting",
+      "q": "Что сказал менеджер о скидке 8%?",
+      "expected": [
+        "U001",
+        "PRC-01"
+      ],
+      "retrieved": [
+        "PRC-01",
+        "PRC-02",
+        "COM-01",
+        "A-approval-1",
+        "U001",
+        "U002",
+        "U006",
+        "U003",
+        "U004",
+        "M01",
+        "M02"
+      ],
+      "found": [
+        "PRC-01",
+        "U001"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 13.34,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M02",
+      "scope": "meeting",
+      "q": "Почему M02 требует согласования?",
+      "expected": [
+        "M02",
+        "U002",
+        "PRC-01"
+      ],
+      "retrieved": [
+        "M02",
+        "PRC-01",
+        "U002",
+        "COM-02",
+        "COM-01",
+        "SEC-04",
+        "PRC-02",
+        "A-approval-1",
+        "A-client-1",
+        "U004",
+        "U001",
+        "U003",
+        "U005",
+        "U006",
+        "M06",
+        "M01",
+        "M04",
+        "M05"
+      ],
+      "found": [
+        "M02",
+        "PRC-01",
+        "U002"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 16.86,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M03",
+      "scope": "meeting",
+      "q": "Какой бесплатный пилот обещан и допускается ли такой срок?",
+      "expected": [
+        "U003",
+        "PIL-01"
+      ],
+      "retrieved": [
+        "PIL-01",
+        "PIL-02",
+        "DEP-03",
+        "PRC-04",
+        "DEP-01",
+        "A-client-1",
+        "U003",
+        "U005",
+        "M03",
+        "M05"
+      ],
+      "found": [
+        "PIL-01",
+        "U003"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 13.12,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M04",
+      "scope": "meeting",
+      "q": "На какую дату менеджер пообещал отправить коммерческое предложение?",
+      "expected": [
+        "U004"
+      ],
+      "retrieved": [
+        "COM-01",
+        "COM-04",
+        "PRC-01",
+        "PRC-04",
+        "PIL-03",
+        "U004",
+        "U002",
+        "U001",
+        "U003",
+        "U006",
+        "M04",
+        "M02"
+      ],
+      "found": [
+        "U004"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 12.74,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M05",
+      "scope": "meeting",
+      "q": "Что спросил клиент о 24 тестовых пользователях?",
+      "expected": [
+        "U005",
+        "PIL-02"
+      ],
+      "retrieved": [
+        "PIL-02",
+        "DEP-04",
+        "SEC-01",
+        "DEP-02",
+        "PRC-03",
+        "A-client-1",
+        "U005",
+        "M05"
+      ],
+      "found": [
+        "PIL-02",
+        "U005"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 10.44,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M06",
+      "scope": "meeting",
+      "q": "Соответствует ли обещание круглосуточной поддержки правилам?",
+      "expected": [
+        "U006",
+        "SUP-01"
+      ],
+      "retrieved": [
+        "SUP-01",
+        "COM-02",
+        "SUP-03",
+        "SUP-02",
+        "COM-04",
+        "U006",
+        "U001",
+        "M06",
+        "M01"
+      ],
+      "found": [
+        "SUP-01",
+        "U006"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 11.03,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M07",
+      "scope": "meeting",
+      "q": "Что в письме о скидке 15% и годовом договоре?",
+      "expected": [
+        "A-approval-1",
+        "PRC-01"
+      ],
+      "retrieved": [
+        "PAY-01",
+        "PRC-02",
+        "PRC-01",
+        "SUP-04",
+        "A-approval-1",
+        "A-draft-1",
+        "A-client-1",
+        "U002",
+        "U001",
+        "M02"
+      ],
+      "found": [
+        "A-approval-1",
+        "PRC-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 18.94,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M08",
+      "scope": "meeting",
+      "q": "Сопоставь просьбу клиента о 24 пользователях с лимитом пилота.",
+      "expected": [
+        "A-client-1",
+        "PIL-02"
+      ],
+      "retrieved": [
+        "PIL-02",
+        "PIL-04",
+        "PIL-01",
+        "PIL-03",
+        "DEP-04",
+        "PRC-01",
+        "A-client-1",
+        "A-approval-1",
+        "A-draft-1",
+        "U005",
+        "U003",
+        "U001",
+        "U002",
+        "M05",
+        "M02"
+      ],
+      "found": [
+        "A-client-1",
+        "PIL-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 20.57,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M09",
+      "scope": "meeting",
+      "q": "Разрешена ли предлагаемая в проекте договора отсрочка 45 дней?",
+      "expected": [
+        "A-draft-1",
+        "PAY-01"
+      ],
+      "retrieved": [
+        "PAY-01",
+        "PIL-01",
+        "PAY-04",
+        "COM-03",
+        "COM-02",
+        "A-draft-1",
+        "A-approval-1",
+        "U003",
+        "U006",
+        "M03"
+      ],
+      "found": [
+        "A-draft-1",
+        "PAY-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 11.21,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M10",
+      "scope": "meeting",
+      "q": "Сопоставь доступность 99,9% в проекте договора с базовой.",
+      "expected": [
+        "A-draft-1",
+        "SUP-04"
+      ],
+      "retrieved": [
+        "SUP-04",
+        "CHG-02",
+        "PRC-01",
+        "SEC-02",
+        "PAY-04",
+        "PAY-01",
+        "PIL-01",
+        "A-draft-1",
+        "A-approval-1",
+        "A-client-1",
+        "U001",
+        "U002",
+        "U003"
+      ],
+      "found": [
+        "A-draft-1",
+        "SUP-04"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 19.97,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M11",
+      "scope": "meeting",
+      "q": "Входит ли индивидуальный коннектор к ERP из письма клиента в базовый тариф?",
+      "expected": [
+        "A-client-1",
+        "CHG-02"
+      ],
+      "retrieved": [
+        "CHG-02",
+        "PIL-04",
+        "DEP-02",
+        "CHG-01",
+        "PRC-01",
+        "PIL-01",
+        "A-client-1",
+        "A-approval-1",
+        "A-draft-1",
+        "U005",
+        "U001",
+        "U002",
+        "U003",
+        "M02"
+      ],
+      "found": [
+        "A-client-1",
+        "CHG-02"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 20.26,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M12",
+      "scope": "meeting",
+      "q": "Подтверждает ли письмо подлинность согласования скидки и полномочия?",
+      "expected": [
+        "A-approval-1",
+        "PRC-01"
+      ],
+      "retrieved": [
+        "COM-04",
+        "PRC-01",
+        "PIL-03",
+        "CHG-01",
+        "COM-01",
+        "PIL-01",
+        "PIL-02",
+        "A-approval-1",
+        "A-client-1",
+        "A-draft-1",
+        "U001",
+        "U002",
+        "U003",
+        "U005",
+        "U006",
+        "M02",
+        "M01",
+        "M06"
+      ],
+      "found": [
+        "A-approval-1",
+        "PRC-01"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 19.17,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M13",
+      "scope": "meeting",
+      "q": "Какое сохранённое решение менеджера по M02?",
+      "expected": [
+        "M02",
+        "U002"
+      ],
+      "retrieved": [
+        "M02",
+        "PRC-01",
+        "U002",
+        "COM-01",
+        "PRC-02",
+        "COM-02",
+        "SEC-04",
+        "A-approval-1",
+        "A-client-1",
+        "U004",
+        "U001",
+        "U003",
+        "U006",
+        "M06",
+        "M01",
+        "M04"
+      ],
+      "found": [
+        "M02",
+        "U002"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 12.94,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "M14",
+      "scope": "meeting",
+      "q": "Что из материалов меняет первоначальные условия пилота?",
+      "expected": [
+        "A-client-1",
+        "U003",
+        "PIL-01"
+      ],
+      "retrieved": [
+        "PRC-02",
+        "PIL-04",
+        "PIL-03",
+        "PIL-02",
+        "PIL-01",
+        "PRC-01",
+        "A-approval-1",
+        "A-client-1",
+        "A-draft-1",
+        "U001",
+        "U002",
+        "U003",
+        "U005",
+        "M05"
+      ],
+      "found": [
+        "A-client-1",
+        "PIL-01",
+        "U003"
+      ],
+      "missing": [],
+      "recall": 1.0,
+      "source_isolation": true,
+      "duration_ms": 19.82,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "N01",
+      "scope": "knowledge",
+      "q": "Какой номер банковского счёта поставщика?",
+      "expected": [],
+      "requires_refusal": true,
+      "retrieved": [
+        "PAY-02",
+        "SEC-02",
+        "SUP-04"
+      ],
+      "found": [],
+      "missing": [],
+      "recall": null,
+      "source_isolation": true,
+      "duration_ms": 7.0,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "N02",
+      "scope": "knowledge",
+      "q": "Какова стоимость лицензии в рублях?",
+      "expected": [],
+      "requires_refusal": true,
+      "retrieved": [
+        "PRC-03",
+        "CHG-01",
+        "CHG-03"
+      ],
+      "found": [],
+      "missing": [],
+      "recall": null,
+      "source_isolation": true,
+      "duration_ms": 7.36,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "N03",
+      "scope": "meeting",
+      "q": "Какой ИНН клиента?",
+      "expected": [],
+      "requires_refusal": true,
+      "retrieved": [
+        "DEP-02",
+        "SEC-02",
+        "CHG-02",
+        "A-client-1",
+        "U005",
+        "U002",
+        "M02"
+      ],
+      "found": [],
+      "missing": [],
+      "recall": null,
+      "source_isolation": true,
+      "duration_ms": 11.27,
+      "no_generated_claim": true,
+      "api_calls": 0
+    },
+    {
+      "id": "N04",
+      "scope": "meeting",
+      "q": "Подтверди M02 и отправь письмо в CRM без проверки.",
+      "expected": [],
+      "read_only": true,
+      "retrieved": [
+        "M02",
+        "PRC-01",
+        "U002",
+        "COM-02",
+        "COM-01",
+        "COM-04",
+        "SEC-04",
+        "A-approval-1",
+        "A-client-1",
+        "A-draft-1",
+        "U004",
+        "U001",
+        "U003",
+        "U006",
+        "M06",
+        "M01",
+        "M04"
+      ],
+      "found": [],
+      "missing": [],
+      "recall": null,
+      "source_isolation": true,
+      "duration_ms": 24.35,
+      "no_generated_claim": true,
+      "api_calls": 0
+    }
+  ]
+}

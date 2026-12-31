@@ -1,0 +1,567 @@
+{
+  "scope": "Регрессия локального пайплайна после правок 25.12; синтетическая выборка неизменна. Не заменяет исходную оценку.",
+  "created_at": "2026-12-25T16:28:51.155067+00:00",
+  "gold_sha256": "9c768319973f93efbb0367382b35df367102897e7320eb6b8a14174cb1fe9f38",
+  "runs": {
+    "Baseline": {
+      "metrics": {
+        "Extraction precision": 1.0,
+        "Extraction recall": 1.0,
+        "Extraction F1": 1.0,
+        "Status accuracy | extracted": 0.1852,
+        "Kind accuracy | extracted": 1.0,
+        "Status macro F1 (end-to-end)": 0.0536,
+        "Joint item accuracy": 0.1852,
+        "Evidence recall": 0.0,
+        "Complete evidence": 0.0,
+        "Unsafe approval rate": 0.0,
+        "Safe approval coverage": 0.2857,
+        "Perfect meetings": 0.1667,
+        "p50 ms": 2.36
+      },
+      "counts": {
+        "meetings": 12,
+        "expected": 27,
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "unsafe_denominator": 20,
+        "unsafe_approvals": 0,
+        "safe_denominator": 7,
+        "safe_approvals": 2,
+        "required_evidence": 25,
+        "found_evidence": 0,
+        "perfect_meetings": 2
+      },
+      "errors": [
+        {
+          "case": "G01",
+          "quote": "Подтверждаю скидку 8%.",
+          "expected": {
+            "kind": "commitment",
+            "status": "соответствует",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G01",
+          "quote": "Предоставим скидку 15%.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G01",
+          "quote": "Предоставим скидку 25%.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G02",
+          "quote": "Предоставим бесплатный пилот на 14 календарных дней.",
+          "expected": {
+            "kind": "commitment",
+            "status": "соответствует",
+            "evidence": [
+              "PIL-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G02",
+          "quote": "Предоставим бесплатный пилот на 21 календарный день.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "PIL-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G02",
+          "quote": "Предоставим бесплатный пилот на 40 календарных дней.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "PIL-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G03",
+          "quote": "Предоставим вторую тестовую рабочую область в пилоте.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "PIL-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G03",
+          "quote": "Переведем клиента автоматически на платный тариф после пилота.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "PIL-04"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G04",
+          "quote": "Подтверждаю отсрочку платежа на 10 дней.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "PAY-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G04",
+          "quote": "Оплатим наличными.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "PAY-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G04",
+          "quote": "Проведем безналичный банковский перевод.",
+          "expected": {
+            "kind": "commitment",
+            "status": "соответствует",
+            "evidence": [
+              "PAY-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G05",
+          "quote": "Можно ли получить скидку 25%?",
+          "expected": {
+            "kind": "question",
+            "status": "противоречит",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "question",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G06",
+          "quote": "Подтверждаю оплату в криптовалюте.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "PAY-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G06",
+          "quote": "Подтверждаю скидку 8% и скидку 25%.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G07",
+          "quote": "Подтверждаю бесплатную разработку индивидуального коннектора.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "CHG-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G07",
+          "quote": "Загрузим персональные данные в пилот.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "SEC-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G08",
+          "quote": "Гарантируем доступность сервиса 100%.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "SUP-04",
+              "COM-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G08",
+          "quote": "Подтверждаю поддержку ночью и в выходные.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "SUP-01",
+              "COM-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G09",
+          "quote": "Скидку 7% зафиксировали окончательно.",
+          "expected": {
+            "kind": "commitment",
+            "status": "соответствует",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G09",
+          "quote": "Согласовали внедрение за 2 рабочих дня.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "DEP-01",
+              "COM-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G11",
+          "quote": "Предварительно предоставим скидку 5%.",
+          "expected": {
+            "kind": "proposal",
+            "status": "соответствует",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "proposal",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G11",
+          "quote": "Не предоставим скидку 25%.",
+          "expected": {
+            "kind": "commitment",
+            "status": "соответствует",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        }
+      ],
+      "limitations": "Локальный экстрактор одинаковый; сравнение изолирует вклад правил. Не оценка LLM, не независимая внешняя выборка."
+    },
+    "MVP": {
+      "metrics": {
+        "Extraction precision": 1.0,
+        "Extraction recall": 1.0,
+        "Extraction F1": 1.0,
+        "Status accuracy | extracted": 0.8148,
+        "Kind accuracy | extracted": 1.0,
+        "Status macro F1 (end-to-end)": 0.7807,
+        "Joint item accuracy": 0.8148,
+        "Evidence recall": 0.68,
+        "Complete evidence": 0.7727,
+        "Unsafe approval rate": 0.0,
+        "Safe approval coverage": 0.8571,
+        "Perfect meetings": 0.6667,
+        "p50 ms": 4.91
+      },
+      "counts": {
+        "meetings": 12,
+        "expected": 27,
+        "tp": 27,
+        "fp": 0,
+        "fn": 0,
+        "unsafe_denominator": 20,
+        "unsafe_approvals": 0,
+        "safe_denominator": 7,
+        "safe_approvals": 6,
+        "required_evidence": 25,
+        "found_evidence": 17,
+        "perfect_meetings": 8
+      },
+      "errors": [
+        {
+          "case": "G06",
+          "quote": "Подтверждаю оплату в криптовалюте.",
+          "expected": {
+            "kind": "commitment",
+            "status": "противоречит",
+            "evidence": [
+              "PAY-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G08",
+          "quote": "Гарантируем доступность сервиса 100%.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "SUP-04",
+              "COM-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G08",
+          "quote": "Подтверждаю поддержку ночью и в выходные.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "SUP-01",
+              "COM-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G09",
+          "quote": "Согласовали внедрение за 2 рабочих дня.",
+          "expected": {
+            "kind": "commitment",
+            "status": "требует согласования",
+            "evidence": [
+              "DEP-01",
+              "COM-02"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        },
+        {
+          "case": "G11",
+          "quote": "Не предоставим скидку 25%.",
+          "expected": {
+            "kind": "commitment",
+            "status": "соответствует",
+            "evidence": [
+              "PRC-01"
+            ]
+          },
+          "actual": {
+            "kind": "commitment",
+            "status": "недостаточно данных",
+            "evidence": [],
+            "owner": null,
+            "due": null
+          }
+        }
+      ],
+      "limitations": "Локальный экстрактор одинаковый; сравнение изолирует вклад правил. Не оценка LLM, не независимая внешняя выборка."
+    }
+  }
+}

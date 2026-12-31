@@ -1,0 +1,50 @@
+{
+  "scope": "Одна синтетическая встреча, одна скидка 8%; это smoke test, не оценка качества",
+  "created_at": "2026-12-25T16:18:25.861457+00:00",
+  "configured": true,
+  "complete": true,
+  "items": [
+    {
+      "kind": "commitment",
+      "status": "соответствует",
+      "confirmable": true,
+      "verification": "llm_and_rules"
+    }
+  ],
+  "duration_ms": 28298.25,
+  "calls": 5,
+  "cost_usd": 0.00085046,
+  "reserved_usd": 0.063644,
+  "warnings": [],
+  "trace": [
+    {
+      "stage": "extract",
+      "status": "ok",
+      "item_id": null,
+      "duration_ms": 5867.38,
+      "note": "LLM и валидация"
+    },
+    {
+      "stage": "source_expand",
+      "status": "ok",
+      "item_id": "M01",
+      "duration_ms": 0.99,
+      "note": "Восстановлена полная исходная фраза"
+    },
+    {
+      "stage": "retrieve",
+      "status": "ok",
+      "item_id": "M01",
+      "duration_ms": 17057.14,
+      "note": "1 применимых / 10 кандидатов"
+    },
+    {
+      "stage": "check_validate",
+      "status": "ok",
+      "item_id": "M01",
+      "duration_ms": 5373.64,
+      "note": "llm_and_rules"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,49 @@
+services:
+  vektor:
+    build: .
+    env_file: .env.deploy
+    environment:
+      MVP_PUBLIC: "1"
+      MVP_RUNTIME_DIR: /app/runtime
+    volumes:
+      - vektor_runtime:/app/runtime
+    expose:
+      - "8765"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      VEKTOR_DOMAIN: ${VEKTOR_DOMAIN:?Set the DNS name in .env.deploy}
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      vektor:
+        condition: service_healthy
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  vektor_runtime:
+  caddy_data:
+  caddy_config:

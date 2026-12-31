@@ -1,0 +1,37 @@
+test_budget_guard (test_advanced_retrieval.AdvancedTests.test_budget_guard) ... ok
+test_cosine (test_advanced_retrieval.AdvancedTests.test_cosine) ... ok
+test_holdout_integrity (test_advanced_retrieval.AdvancedTests.test_holdout_integrity) ... ok
+test_invalid_grade_contract (test_advanced_retrieval.AdvancedTests.test_invalid_grade_contract) ... ok
+test_langfuse_payload_from_synthetic_results (test_advanced_retrieval.AdvancedTests.test_langfuse_payload_from_synthetic_results) ... ok
+test_metric_empty_context_and_multi_gold (test_advanced_retrieval.AdvancedTests.test_metric_empty_context_and_multi_gold) ... ok
+test_recorded_metrics_replay (test_advanced_retrieval.AdvancedTests.test_recorded_metrics_replay) ... ok
+test_retrieval_with_fake_api (test_advanced_retrieval.AdvancedTests.test_retrieval_with_fake_api) ... ok
+test_valid_grade_contract (test_advanced_retrieval.AdvancedTests.test_valid_grade_contract) ... ok
+test_corpus_structure (test_checkpoint2.Checkpoint2Tests.test_corpus_structure) ... ok
+test_dataset_structure (test_checkpoint2.Checkpoint2Tests.test_dataset_structure) ... ok
+test_direct_query (test_checkpoint2.Checkpoint2Tests.test_direct_query) ... ok
+test_empty_or_unknown_query (test_checkpoint2.Checkpoint2Tests.test_empty_or_unknown_query) ... ok
+test_invalid_parameters (test_checkpoint2.Checkpoint2Tests.test_invalid_parameters) ... ok
+test_metric_denominators (test_checkpoint2.Checkpoint2Tests.test_metric_denominators) ... ok
+test_reproducible_calibration (test_checkpoint2.Checkpoint2Tests.test_reproducible_calibration) ... ok
+HTTP 429: global cooldown 60s, bounded retry.
+test_429_bounded_retry (test_checkpoint3.Checkpoint3Tests.test_429_bounded_retry) ... ok
+HTTP 429: stopping experiment; check gateway quota/rate limit before restarting.
+test_429_circuit_breaker (test_checkpoint3.Checkpoint3Tests.test_429_circuit_breaker) ... ok
+test_budget_guard (test_checkpoint3.Checkpoint3Tests.test_budget_guard) ... ok
+test_cache_no_double_count (test_checkpoint3.Checkpoint3Tests.test_cache_no_double_count) ... ok
+test_candidate_without_public_rate (test_checkpoint3.Checkpoint3Tests.test_candidate_without_public_rate) ... ok
+test_dataset_and_load (test_checkpoint3.Checkpoint3Tests.test_dataset_and_load) ... ok
+test_fabricated_quote_and_clarification (test_checkpoint3.Checkpoint3Tests.test_fabricated_quote_and_clarification) ... ok
+test_final_journal (test_checkpoint3.Checkpoint3Tests.test_final_journal) ... ok
+test_final_selection (test_checkpoint3.Checkpoint3Tests.test_final_selection) ... ok
+test_paid_failure_denominator (test_checkpoint3.Checkpoint3Tests.test_paid_failure_denominator) ... ok
+test_quantiles (test_checkpoint3.Checkpoint3Tests.test_quantiles) ... ok
+test_screen_catalog (test_checkpoint3.Checkpoint3Tests.test_screen_catalog) ... ok
+test_uncached_embedding (test_checkpoint3.Checkpoint3Tests.test_uncached_embedding) ... ok
+test_valid_citation_and_needed_approval (test_checkpoint3.Checkpoint3Tests.test_valid_citation_and_needed_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.674s
+
+OK
